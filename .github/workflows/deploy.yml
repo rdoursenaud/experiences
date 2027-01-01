@@ -78,6 +78,7 @@ jobs:
           import hashlib, pathlib, re, shutil
 
           build_dir = pathlib.Path("./_build/html")
+          public_dir = build_dir / "_public"
 
           # Indexer les fichiers statiques existants (exact, MD5 et liste complète pour préfixes tronqués à 20 car.)
           exact_map = {}
@@ -95,10 +96,8 @@ jobs:
                           static_files.append(f)
 
           def find_source_file(stem: str, md5_hash: str):
-              # 1. Correspondance exacte par MD5 (fichier non converti)
               if md5_hash in md5_map:
                   return md5_map[md5_hash]
-              # 2. Correspondance exacte ou par préfixe tronqué à 20 caractères (fichier converti en .webp, etc.)
               for f in static_files:
                   if f.stem == stem or (len(stem) >= 15 and f.stem.startswith(stem)):
                       return f
@@ -106,13 +105,21 @@ jobs:
 
           def restore_url(match):
               stem, md5_hash, ext = match.group(1), match.group(2), match.group(3)
-              src = build_dir / "_public" / f"{stem}-{md5_hash}.{ext}"
               orig = find_source_file(stem, md5_hash)
 
               if orig is not None:
-                  # Conserver le nom complet d'origine + l'extension optimisée générée par MystMD (.webp, .jpg, etc.)
-                  target_name = f"{orig.stem}.{ext}"
-                  dst = orig.parent / target_name
+                  # 1. Si MystMD a généré une variante .webp optimisée dans _public/ (ex: apple-thunderbolt-ad-<hash>.webp), la privilégier !
+                  if orig.parent.name == "images" or "images" in orig.parts:
+                      webp_candidates = sorted(public_dir.glob(f"{stem}-*.webp"))
+                      if webp_candidates:
+                          dst_webp = orig.parent / f"{orig.stem}.webp"
+                          if not dst_webp.exists():
+                              shutil.copy2(webp_candidates[0], dst_webp)
+                          return "/" + str(dst_webp.relative_to(build_dir)).replace("\\", "/")
+
+                  # 2. Sinon, copier le fichier trouvé dans _public/ sous son nom complet d'origine
+                  src = public_dir / f"{stem}-{md5_hash}.{ext}"
+                  dst = orig.parent / f"{orig.stem}.{ext}"
                   if src.exists() and not dst.exists():
                       shutil.copy2(src, dst)
                   if dst.exists():
