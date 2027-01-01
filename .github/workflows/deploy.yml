@@ -336,18 +336,45 @@ jobs:
                 )
 
             # 3. TechArticle sur chaque billet de blog (relié via @id)
+            # Indexer les frontmatters YAML des billets source (blog/**/*.md)
+            md_meta = {}
+            for md_file in pathlib.Path("./blog").rglob("*.md"):
+                raw = md_file.read_text(encoding="utf-8")
+                if raw.startswith("---\n"):
+                    parts = raw.split("\n---\n", 1)
+                    if len(parts) == 2:
+                        md_meta[md_file.stem] = yaml.safe_load(parts[0][4:]) or {}
+
+            author_ref = {
+                "@type": "Person",
+                "@id": author_id,
+                "name": "Raphaël Doursenaud",
+                "url": f"{domain}/pages/cv/",
+            }
+
+            # 3. TechArticle sur chaque billet de blog
             for html_file in (build_dir / "blog").rglob("index.html"):
                 rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
                 if rel_url == "/blog/":
                     continue
 
+                fm = md_meta.get(html_file.parent.name, {})
                 content = html_file.read_text(encoding="utf-8")
                 title_m = re.search(r"<title>(.*?)</title>", content, flags=re.DOTALL)
                 desc_m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', content)
                 date_m = re.search(r"/blog/(\d{4}-\d{2}-\d{2})-", rel_url)
 
-                headline = html.unescape(title_m.group(1)).split(" - ")[0].strip() if title_m else ""
-                description = html.unescape(desc_m.group(1)).strip() if desc_m else ""
+                headline = (
+                    fm.get("title")
+                    or (html.unescape(title_m.group(1)).split(" - ")[0].strip() if title_m else "")
+                )
+                description = (
+                    fm.get("description")
+                    or fm.get("subtitle")
+                    or (html.unescape(desc_m.group(1)).strip() if desc_m else "")
+                )
+                pub_date = str(fm.get("date") or (date_m.group(1) if date_m else ""))
+                all_keywords = list(dict.fromkeys((fm.get("keywords") or []) + (fm.get("tags") or [])))
 
                 article_schema = {
                     "@context": "https://schema.org",
@@ -356,12 +383,16 @@ jobs:
                     "description": description,
                     "url": f"{domain}{rel_url}",
                     "mainEntityOfPage": f"{domain}{rel_url}",
-                    "author": {"@id": author_id},
-                    "publisher": {"@id": author_id},
+                    "author": author_ref,
+                    "publisher": author_ref,
                     "isPartOf": {"@id": f"{domain}/#blog"},
                 }
-                if date_m:
-                    article_schema["datePublished"] = date_m.group(1)
+                if pub_date:
+                    article_schema["datePublished"] = f"{pub_date}T00:00:00+01:00"
+                if fm.get("subject"):
+                    article_schema["articleSection"] = fm["subject"]
+                if all_keywords:
+                    article_schema["keywords"] = all_keywords
 
                 inject_ld(html_file, article_schema)
             EOF
