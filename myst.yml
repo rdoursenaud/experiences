@@ -320,6 +320,7 @@ project:
     #- .htaccess
     #- .infomaniak-maintenance.html
     #- .user.ini
+    - .well-known
     ###
     # Bing IndexNow API Key
     - cae9ecd4b99e47a483db5fce7e5cd04a.txt
