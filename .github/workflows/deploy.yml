@@ -164,6 +164,7 @@ jobs:
                         ],
                         "address": {
                             "@type": "PostalAddress",
+                            "streetAddress": "16 avenue Léon Blum",
                             "addressLocality": "Pau",
                             "postalCode": "64000",
                             "addressCountry": "FR",
@@ -172,12 +173,16 @@ jobs:
                     {
                         "@type": "Organization",
                         "name": "EMA Tech.",
+                        "parentOrganization": {
+                            "@id": "https://gpcsolutions.fr",
+                        },
                         "url": "https://ematech.fr",
                         "sameAs": [
                             "https://github.com/ematech",
                         ],
                         "address": {
                             "@type": "PostalAddress",
+                            "streetAddress": "43 avenue de la Résistance",
                             "addressLocality": "Pau",
                             "postalCode": "64000",
                             "addressCountry": "FR",
@@ -234,12 +239,6 @@ jobs:
                         "sameAs": [
                             "https://annuaire-entreprises.data.gouv.fr/entreprise/t-t-s-794303743",
                         ],
-                        "address": {
-                            "@type": "PostalAddress",
-                            "addressLocality": "Montardon",
-                            "postalCode": "64121",
-                            "addressCountry": "FR",
-                        },
                     },
 
                 ],
