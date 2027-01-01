@@ -396,8 +396,11 @@ jobs:
                     "isPartOf": {"@id": f"{domain}/#blog"},
                 }
                 if pub_date:
-                    dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
-                    article_schema["datePublished"] = dt.isoformat()
+                    try:
+                        dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
+                        article_schema["datePublished"] = dt.isoformat()
+                    except ValueError:
+                        pass
                 if fm.get("subject"):
                     article_schema["articleSection"] = fm["subject"]
                 if all_keywords:
