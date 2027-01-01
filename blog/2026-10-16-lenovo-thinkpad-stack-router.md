@@ -65,10 +65,12 @@ Ressources :
 **Ce que les marquages corrigent ou confirment :**
 
 - **EC** : la puce est une **IT8586E**. Le `ITE8566` du firmware et du code source GPL est le *nom du driver*, pas la référence silicium.
-- **Dual-band** : il n’est pas porté par le seul `RTL8881A`. Une radio **RTL8192ER** discrète (2,4 GHz) complète le SoC (5 GHz) — ce qui explique la scission `mib_rf` (2,4 GHz) / `mib_rf_ac` (5 GHz) et l’attribution `wlan0` = 5 GHz, `wlan1` = 2,4 GHz.
+- **Dual-band** : il n’est pas porté par le seul `RTL8881A`. Une radio **RTL8192ER** discrète (2,4 GHz) complète le SoC (5 GHz), ce qui explique la scission `mib_rf` (2,4 GHz) / `mib_rf_ac` (5 GHz) et l’attribution `wlan0` = 5 GHz, `wlan1` = 2,4 GHz.
 - **Flash / RAM** : la NOR Winbond 16 Mio et la DDR 128 Mio recoupent exactement le layout MTD et le `MemTotal` relevés en fonctionnement.
 
 **Connecteur pogo** (repérage partiel au multimètre) : **USB** + **3V3** + **5V** + **GND**.
+
+% TODO: ajouter photo
 
 ## Identification
 

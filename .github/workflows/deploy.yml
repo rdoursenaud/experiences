@@ -43,6 +43,31 @@ jobs:
           myst clean -y
           myst build --ci --html
 
+      - name: Inline critical CSS and strip hydration warning
+        run: |
+          python3 - << 'EOF'
+          import pathlib, re
+
+          build_dir = pathlib.Path("./_build/html")
+          css_file = next((build_dir / "_assets").glob("root-*.css"))
+          inline_css = f"<style>{css_file.read_text(encoding='utf-8')}</style>"
+
+          for html_file in build_dir.rglob("*.html"):
+              html = html_file.read_text(encoding="utf-8")
+              html = re.sub(
+                  r'<link[^>]+href="[^"]*/_assets/root-[^"]+\.css"[^>]*>',
+                  lambda _: inline_css,
+                  html,
+              )
+              html = re.sub(
+                  r'<div[^>]*>(?:(?!<div).)*?Site not loading correctly\?.*?</div>',
+                  "",
+                  html,
+                  flags=re.DOTALL,
+              )
+              html_file.write_text(html, encoding="utf-8")
+          EOF
+
       - name: Fix URLs
         run: |
           # 0. pre.render → domaine
@@ -54,6 +79,32 @@ jobs:
           # 2. slash final sur les <loc> du sitemap qui n'en ont pas
           sed -i -E 's|(<loc>https://raphael\.doursenaud\.fr[^<]*[^/])</loc>|\1/</loc>|g' \
             ./_build/html/sitemap.xml
+
+      - name: Restore static file URLs
+        run: |
+          python3 - << 'EOF'
+          import pathlib, re
+
+          build_dir = pathlib.Path("./_build/html")
+
+          def restore_url(match):
+              stem, ext = match.group(1), match.group(2)
+              for folder in ("files", "images"):
+                  if (build_dir / folder / f"{stem}.{ext}").exists():
+                      return f"/{folder}/{stem}.{ext}"
+              return match.group(0)
+
+          for path in build_dir.rglob("*"):
+              if path.suffix in {".html", ".json"}:
+                  text = path.read_text(encoding="utf-8")
+                  patched = re.sub(
+                      r"/_public/([^/\"'\\]+)-[0-9a-f]{32}\.([a-zA-Z0-9]+)",
+                      restore_url,
+                      text,
+                  )
+                  if patched != text:
+                      path.write_text(patched, encoding="utf-8")
+          EOF
 
       - name: Append static pages to sitemap
         run: |
