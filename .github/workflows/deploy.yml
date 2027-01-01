@@ -120,7 +120,7 @@ jobs:
                 "@id": author_id,
                 "name": "Raphaël Doursenaud",
                 "alternateName": "rdoursenaud",
-                "url": domain,
+                "url": f"{domain}/pages/cv/",
                 "image": f"{domain}/images/avatar.webp",
                 "jobTitle": "Co-fondateur, Président & Responsable Technique — Architecte Cloud & R&D Hardware/Software",
                 "description": "Ingénierie systèmes, électronique, rétro-ingénierie matérielle/protocolaire, logiciel libre (Python, Rust, C, Linux) et production audiovisuelle.",
@@ -292,22 +292,50 @@ jobs:
                 content = content.replace("</head>", f"{ld_tag}\n</head>", 1)
                 html_file.write_text(content, encoding="utf-8")
 
-            # 1. ProfilePage + Person sur l'accueil et la page CV
-            for rel_path in ("index.html", "pages/cv/index.html"):
-                target = build_dir / rel_path
-                if target.exists():
-                    page_url = f"{domain}/" if rel_path == "index.html" else f"{domain}/pages/cv/"
-                    inject_ld(
-                        target,
-                        {
-                            "@context": "https://schema.org",
-                            "@type": "ProfilePage",
-                            "url": page_url,
-                            "mainEntity": person_schema,
-                        },
-                    )
+            # 1. WebSite + Blog sur la racine
+            home_target = build_dir / "index.html"
+            if home_target.exists():
+                inject_ld(
+                    home_target,
+                    {
+                        "@context": "https://schema.org",
+                        "@graph": [
+                            {
+                                "@type": "WebSite",
+                                "@id": f"{domain}/#website",
+                                "url": f"{domain}/",
+                                "name": "Expériences ◆ Experiments",
+                                "description": "Raphaël Doursenaud's Web Space",
+                                "inLanguage": ["fr", "en"],
+                                "publisher": {"@id": author_id},
+                            },
+                            {
+                                "@type": "Blog",
+                                "@id": f"{domain}/#blog",
+                                "url": f"{domain}/",
+                                "name": "Expériences ◆ Experiments",
+                                "isPartOf": {"@id": f"{domain}/#website"},
+                                "author": {"@id": author_id},
+                                "publisher": {"@id": author_id},
+                            },
+                        ],
+                    },
+                )
 
-            # 2. TechArticle sur chaque billet de blog (relié via @id)
+            # 2. ProfilePage + Person uniquement sur la page CV
+            cv_target = build_dir / "pages/cv/index.html"
+            if cv_target.exists():
+                inject_ld(
+                    cv_target,
+                    {
+                        "@context": "https://schema.org",
+                        "@type": "ProfilePage",
+                        "url": f"{domain}/pages/cv/",
+                        "mainEntity": person_schema,
+                    },
+                )
+
+            # 3. TechArticle sur chaque billet de blog (relié via @id)
             for html_file in (build_dir / "blog").rglob("index.html"):
                 rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
                 if rel_url == "/blog/":
@@ -330,6 +358,7 @@ jobs:
                     "mainEntityOfPage": f"{domain}{rel_url}",
                     "author": {"@id": author_id},
                     "publisher": {"@id": author_id},
+                    "isPartOf": {"@id": f"{domain}/#blog"},
                 }
                 if date_m:
                     article_schema["datePublished"] = date_m.group(1)
