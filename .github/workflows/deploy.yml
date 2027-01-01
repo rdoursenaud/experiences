@@ -108,8 +108,8 @@ jobs:
               orig = find_source_file(stem, md5_hash)
 
               if orig is not None:
-                  # 1. Si MystMD a généré une variante .webp optimisée dans _public/ (ex: apple-thunderbolt-ad-<hash>.webp), la privilégier !
-                  if orig.parent.name == "images" or "images" in orig.parts:
+                  # 1. Privilégier la variante .webp optimisée générée par MystMD dans _public/
+                  if "images" in orig.parts:
                       webp_candidates = sorted(public_dir.glob(f"{stem}-*.webp"))
                       if webp_candidates:
                           dst_webp = orig.parent / f"{orig.stem}.webp"
@@ -128,6 +128,7 @@ jobs:
               filename = f"{stem}.{ext}"
               return exact_map.get(filename, match.group(0))
 
+          # Réécrire tous les liens dans .html et .json
           for path in build_dir.rglob("*"):
               if path.suffix in {".html", ".json"}:
                   text = path.read_text(encoding="utf-8")
@@ -138,6 +139,16 @@ jobs:
                   )
                   if patched != text:
                       path.write_text(patched, encoding="utf-8")
+
+          # Supprimer les fichiers restaurés dans _public/ pour ne pas les uploader inutilement via rsync
+          if public_dir.exists():
+              for f in list(public_dir.glob("*")):
+                  if f.is_file():
+                      m = re.match(r"^([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)$", f.name)
+                      if m and find_source_file(m.group(1), m.group(2)) is not None:
+                          f.unlink()
+              if not any(public_dir.iterdir()):
+                  public_dir.rmdir()
           EOF
 
       - name: Inject JSON-LD structured data
@@ -462,7 +473,7 @@ jobs:
       - name: Deploy via Rsync
         uses: burnett01/rsync-deployments@9.0.1
         with:
-          switches: -azvr --delete
+          switches: -azvrc --delete
           path: _build/html/
           remote_path: sites/raphael.doursenaud.fr/
           remote_host: ox8ba0.ftp.infomaniak.com
