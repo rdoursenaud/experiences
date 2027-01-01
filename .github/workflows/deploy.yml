@@ -91,12 +91,21 @@ jobs:
 
           build_dir = pathlib.Path("./_build/html")
 
+          # Indexer tous les fichiers statiques (y compris dans les sous-dossiers) par nom de fichier
+          static_map = {}
+          for folder in ("files", "images"):
+              base = build_dir / folder
+              if base.exists():
+                  for f in base.rglob("*"):
+                      if f.is_file():
+                          static_map.setdefault(
+                              f.name,
+                              "/" + str(f.relative_to(build_dir)).replace("\\", "/"),
+                          )
+
           def restore_url(match):
-              stem, ext = match.group(1), match.group(2)
-              for folder in ("files", "images"):
-                  if (build_dir / folder / f"{stem}.{ext}").exists():
-                      return f"/{folder}/{stem}.{ext}"
-              return match.group(0)
+              filename = f"{match.group(1)}.{match.group(2)}"
+              return static_map.get(filename, match.group(0))
 
           for path in build_dir.rglob("*"):
               if path.suffix in {".html", ".json"}:
