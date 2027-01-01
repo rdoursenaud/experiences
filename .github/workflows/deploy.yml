@@ -72,46 +72,47 @@ jobs:
               html_file.write_text(html, encoding="utf-8")
           EOF
 
-      - name: Fix URLs
-        run: |
-          # 0. pre.render → domaine
-          grep -RlE "http://pre.render" ./_build/html/ \
-            | xargs -r sed -i -E 's|http://pre.render|https://raphael.doursenaud.fr|g'
-          # 1. localhost → domaine
-          grep -RlE "http://localhost:3[0-9]{3}" ./_build/html/ \
-            | xargs -r sed -i -E 's|http://localhost:3[0-9]{3}|https://raphael.doursenaud.fr|g'
-          # 2. slash final sur les <loc> du sitemap qui n'en ont pas
-          sed -i -E 's|(<loc>https://raphael\.doursenaud\.fr[^<]*[^/])</loc>|\1/</loc>|g' \
-            ./_build/html/sitemap.xml
-
       - name: Restore static file URLs
         run: |
           python3 - << 'EOF'
-          import pathlib, re
+          import pathlib, re, shutil
 
           build_dir = pathlib.Path("./_build/html")
 
-          # Indexer tous les fichiers statiques (y compris dans les sous-dossiers) par nom de fichier
-          static_map = {}
+          # Indexer les fichiers statiques existants (nom exact et nom sans extension)
+          exact_map = {}
+          stem_folder = {}
           for folder in ("files", "images"):
               base = build_dir / folder
               if base.exists():
                   for f in base.rglob("*"):
                       if f.is_file():
-                          static_map.setdefault(
-                              f.name,
-                              "/" + str(f.relative_to(build_dir)).replace("\\", "/"),
-                          )
+                          rel = "/" + str(f.relative_to(build_dir)).replace("\\", "/")
+                          exact_map.setdefault(f.name, rel)
+                          stem_folder.setdefault(f.stem, f.parent)
 
           def restore_url(match):
-              filename = f"{match.group(1)}.{match.group(2)}"
-              return static_map.get(filename, match.group(0))
+              stem, md5_hash, ext = match.group(1), match.group(2), match.group(3)
+              filename = f"{stem}.{ext}"
+              # 1. Le fichier exact existe déjà dans /images ou /files
+              if filename in exact_map:
+                  return exact_map[filename]
+              # 2. MystMD a converti le format (ex: .jpg/.png -> .webp) : copier la version optimisée
+              if stem in stem_folder:
+                  src = build_dir / "_public" / f"{stem}-{md5_hash}.{ext}"
+                  dst = stem_folder[stem] / filename
+                  if src.exists():
+                      shutil.copy2(src, dst)
+                      rel = "/" + str(dst.relative_to(build_dir)).replace("\\", "/")
+                      exact_map[filename] = rel
+                      return rel
+              return match.group(0)
 
           for path in build_dir.rglob("*"):
               if path.suffix in {".html", ".json"}:
                   text = path.read_text(encoding="utf-8")
                   patched = re.sub(
-                      r"/_public/([^/\"'\\]+)-[0-9a-f]{32}\.([a-zA-Z0-9]+)",
+                      r"/_public/([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)",
                       restore_url,
                       text,
                   )
