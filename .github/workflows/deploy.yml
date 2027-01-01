@@ -106,6 +106,238 @@ jobs:
                       path.write_text(patched, encoding="utf-8")
           EOF
 
+      - name: Inject JSON-LD structured data
+        run: |
+            python3 - << 'EOF'
+            import html, json, pathlib, re
+
+            build_dir = pathlib.Path("./_build/html")
+            domain = "https://raphael.doursenaud.fr"
+            author_id = f"{domain}/#author"
+
+            person_schema = {
+                "@type": "Person",
+                "@id": author_id,
+                "name": "Raphaël Doursenaud",
+                "alternateName": "rdoursenaud",
+                "url": domain,
+                "image": f"{domain}/images/avatar.webp",
+                "jobTitle": "Co-fondateur, Président & Responsable Technique — Architecte Cloud & R&D Hardware/Software",
+                "description": "Ingénierie systèmes, électronique, rétro-ingénierie matérielle/protocolaire, logiciel libre (Python, Rust, C, Linux) et production audiovisuelle.",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Pau",
+                    "postalCode": "64000",
+                    "addressCountry": "FR",
+                },
+                "sameAs": [
+                    "https://aur.archlinux.org/account/rdoursenaud",
+                    "https://doc.ubuntu-fr.org/utilisateurs/raph",
+                    "https://github.com/rdoursenaud",
+                    "https://gitlab.com/rdoursenaud",
+                    "https://keybase.io/rdoursenaud",
+                    "https://linuxfr.org/users/rdoursenaud/",
+                    "https://mamot.fr/@rdoursenaud",
+                    "https://pypi.org/user/rdoursenaud/",
+                    "https://reddit.com/user/rdoursenaud",
+                    "https://soundcloud.com/rdoursenaud",
+                    "https://stackoverflow.com/users/105822/rdoursenaud",
+                    "https://www.sysexdb.com/about/rdoursenaud",
+                    "https://twitter.com/rdoursenaud",
+                    "https://x.com/rdoursenaud",
+                    "https://www.linkedin.com/in/rdoursenaud",
+                    "https://www.openhub.net/accounts/215754",
+                    "https://www.youtube.com/@rdoursenaud",
+                ],
+                "worksFor": [
+                    {
+                        "@type": "Organization",
+                        "name": "GPC.solutions SAS",
+                        "legalName": "GPC.SOLUTIONS",
+                        "foundingDate": "2010-12-07",
+                        "taxID": "528995921",
+                        "vatID": "FR69528995921",
+                        "url": "https://gpcsolutions.fr",
+                        "sameAs": [
+                            "https://annuaire-entreprises.data.gouv.fr/entreprise/gpc-solutions-gpc-solutions-528995921",
+                            "https://github.com/gpcsolutions",
+                        ],
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Pau",
+                            "postalCode": "64000",
+                            "addressCountry": "FR",
+                        },
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "EMA Tech.",
+                        "url": "https://ematech.fr",
+                        "sameAs": [
+                            "https://github.com/ematech",
+                        ],
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Pau",
+                            "postalCode": "64000",
+                            "addressCountry": "FR",
+                        },
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "refuge.coop",
+                        "url": "https://refuge.coop",
+                    },
+                ],
+                "memberOf": [
+                    {
+                        "@type": "Organization",
+                        "name": "APRIL",
+                        "url": "https://april.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "Audio Engineering Society",
+                        "url": "https://aes.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "EFF",
+                        "url": "https://www.eff.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "FSF",
+                        "url": "https://www.fsf.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "FSFE",
+                        "url": "https://fsfe.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "Internet Society",
+                        "url": "https://www.internetsociety.org",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "MIDO",
+                        "url": "https://mido.readthedocs.io",
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "T.T.S.",
+                        "identifier": "W643003526",
+                        "taxID": "794303743",
+                        "foundingDate": "2008-11-25",
+                        "sameAs": [
+                            "https://annuaire-entreprises.data.gouv.fr/entreprise/t-t-s-794303743",
+                        ],
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Montardon",
+                            "postalCode": "64121",
+                            "addressCountry": "FR",
+                        },
+                    },
+
+                ],
+                "hasCredential": [
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "certification",
+                        "name": "Google Cloud Certified Professional Cloud Architect",
+                        "url": "https://www.credential.net/0189rifr",
+                    },
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "certification",
+                        "name": "Hurricane Electric IPv6 Certification — Niveau Sage",
+                        "url": "https://ipv6.he.net/certification/scoresheet.php?pass_name=gpcsolutions",
+                    },
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "degree",
+                        "name": "BTS Audiovisuel option Son",
+                    },
+                    {
+                        "@type": "EducationalOccupationalCredential",
+                        "credentialCategory": "degree",
+                        "name": "Baccalauréat STI Génie Électronique",
+                    },
+                ],
+                "knowsAbout": [
+                    "MIDI",
+                    "Protocols",
+                    "Linux",
+                    "Python",
+                    "Rust",
+                    "C",
+                    "Reverse Engineering",
+                    "Electronics",
+                    "Audio Engineering",
+                    "Google Cloud Platform",
+                    "IPv6",
+                    "Wireshark",
+                    "HiQnet",
+                    "Dolibarr",
+                    "MIDO",
+                ],
+                "knowsLanguage": ["fr", "en", "es", "ja"],
+            }
+
+            def inject_ld(html_file: pathlib.Path, payload: dict) -> None:
+                content = html_file.read_text(encoding="utf-8")
+                ld_tag = f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
+                content = content.replace("</head>", f"{ld_tag}\n</head>", 1)
+                html_file.write_text(content, encoding="utf-8")
+
+            # 1. ProfilePage + Person sur l'accueil et la page CV
+            for rel_path in ("index.html", "pages/cv/index.html"):
+                target = build_dir / rel_path
+                if target.exists():
+                    page_url = f"{domain}/" if rel_path == "index.html" else f"{domain}/pages/cv/"
+                    inject_ld(
+                        target,
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "ProfilePage",
+                            "url": page_url,
+                            "mainEntity": person_schema,
+                        },
+                    )
+
+            # 2. TechArticle sur chaque billet de blog (relié via @id)
+            for html_file in (build_dir / "blog").rglob("index.html"):
+                rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
+                if rel_url == "/blog/":
+                    continue
+
+                content = html_file.read_text(encoding="utf-8")
+                title_m = re.search(r"<title>(.*?)</title>", content, flags=re.DOTALL)
+                desc_m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', content)
+                date_m = re.search(r"/blog/(\d{4}-\d{2}-\d{2})-", rel_url)
+
+                headline = html.unescape(title_m.group(1)).split(" - ")[0].strip() if title_m else ""
+                description = html.unescape(desc_m.group(1)).strip() if desc_m else ""
+
+                article_schema = {
+                    "@context": "https://schema.org",
+                    "@type": "TechArticle",
+                    "headline": headline,
+                    "description": description,
+                    "url": f"{domain}{rel_url}",
+                    "mainEntityOfPage": f"{domain}{rel_url}",
+                    "author": {"@id": author_id},
+                    "publisher": {"@id": author_id},
+                }
+                if date_m:
+                    article_schema["datePublished"] = date_m.group(1)
+
+                inject_ld(html_file, article_schema)
+            EOF
+
       - name: Append static pages to sitemap
         run: |
           sed -i -E 's|</urlset>|  <url><loc>https://raphael.doursenaud.fr/pages/about/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/contact/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/cv/</loc></url>\n</urlset>|' \
