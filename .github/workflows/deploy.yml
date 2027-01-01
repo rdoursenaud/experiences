@@ -384,6 +384,10 @@ jobs:
                 pub_date = str(fm.get("date") or (date_m.group(1) if date_m else "")).strip()
                 all_keywords = list(dict.fromkeys((fm.get("keywords") or []) + (fm.get("tags") or [])))
 
+                main_m = re.search(r"<main\b[^>]*>(.*?)</main>", content, flags=re.DOTALL)
+                main_html = main_m.group(1) if main_m else content
+                img_m = re.search(r'<img[^>]+src="(/images/[^"]+|/_public/[^"]+)"', main_html)
+
                 article_schema = {
                     "@context": "https://schema.org",
                     "@type": "TechArticle",
@@ -395,6 +399,8 @@ jobs:
                     "publisher": author_ref,
                     "isPartOf": {"@id": f"{domain}/#blog"},
                 }
+                if img_m:
+                    article_schema["image"] = f"{domain}{img_m.group(1)}"
                 if pub_date:
                     try:
                         dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
