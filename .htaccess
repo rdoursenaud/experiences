@@ -15,6 +15,9 @@ RedirectMatch 404 /\.git
     RewriteCond %{HTTPS} !=on
     RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
+    # --- Index ---
+    RewriteRule ^index\.html$ / [R=301,L]
+
     # --- Pages statiques (suppression .html) ---
     RewriteRule ^pages/about\.html$ /pages/about/ [R=301,L]
     RewriteRule ^pages/contact\.html$ /pages/contact/ [R=301,L]
@@ -58,16 +61,21 @@ RedirectMatch 404 /\.git
     RewriteRule ^redesigned-ltc-module-board-?\.html$ https://raphael.doursenaud.fr/blog/2004-05-12-redesigned-ltc-module-board/ [R=301,L]
 
     # --- Pagination (bonus) ---
-    RedirectMatch 301 ^/index[0-9]+\.html$ /
+    # mod_alias
+    #RedirectMatch 301 ^/index[0-9]+\.html$ /
+    # Prefer mod_rewrite to mod_alias
+    RewriteRule ^index[0-9]+\.html$ / [R=301,L]
 
     # --- Pages générales et taxonomies (vers racine) ---
     RewriteRule ^archives\.html$ / [R=301,L]
     RewriteRule ^tags\.html$ / [R=301,L]
     RewriteRule ^categories\.html$ / [R=301,L]
-    RewriteRule ^category/(.*)$ / [R=301,L]
-    RewriteRule ^tag/(.*)$ / [R=301,L]
-    RewriteRule ^author/(.*)$ / [R=301,L]
+    RewriteRule ^category(?:/.*)?$ / [R=301,L]
+    RewriteRule ^tag(?:/.*)?$ / [R=301,L]
+    RewriteRule ^author(?:/.*)?$ / [R=301,L]
     RewriteRule ^authors\.html$ / [R=301,L]
+
+
 
     # --- Médias legacy WordPress (wp-content/uploads → files) ---
     RewriteRule ^wp-content/uploads/(.*)$ /files/$1 [R=301,L]
@@ -103,7 +111,7 @@ RedirectMatch 404 /\.git
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
 
     # Permissions-Policy
-    Header always set Permissions-Policy "accelerometer=(), ambient-light-sensor=(), autoplay=(), camera=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), speaker=(), sync-xhr=(), usb=(), vr=()"
+    Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), speaker-selection=(), sync-xhr=(), usb=(), xr-spatial-tracking=()"
 
     # Preconnect
 
