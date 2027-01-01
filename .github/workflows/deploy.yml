@@ -109,7 +109,9 @@ jobs:
       - name: Inject JSON-LD structured data
         run: |
             python3 - << 'EOF'
-            import html, json, pathlib, re
+            from datetime import datetime
+            import html, json, pathlib, re, yaml
+            from zoneinfo import ZoneInfo
 
             build_dir = pathlib.Path("./_build/html")
             domain = "https://raphael.doursenaud.fr"
@@ -352,6 +354,8 @@ jobs:
                 "url": f"{domain}/pages/cv/",
             }
 
+            paris_tz = ZoneInfo("Europe/Paris")
+
             # 3. TechArticle sur chaque billet de blog
             for html_file in (build_dir / "blog").rglob("index.html"):
                 rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
@@ -373,7 +377,7 @@ jobs:
                     or fm.get("subtitle")
                     or (html.unescape(desc_m.group(1)).strip() if desc_m else "")
                 )
-                pub_date = str(fm.get("date") or (date_m.group(1) if date_m else ""))
+                pub_date = str(fm.get("date") or (date_m.group(1) if date_m else "")).strip()
                 all_keywords = list(dict.fromkeys((fm.get("keywords") or []) + (fm.get("tags") or [])))
 
                 article_schema = {
@@ -388,7 +392,8 @@ jobs:
                     "isPartOf": {"@id": f"{domain}/#blog"},
                 }
                 if pub_date:
-                    article_schema["datePublished"] = f"{pub_date}T00:00:00+01:00"
+                    dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
+                    article_schema["datePublished"] = dt.isoformat()
                 if fm.get("subject"):
                     article_schema["articleSection"] = fm["subject"]
                 if all_keywords:
