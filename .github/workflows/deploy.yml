@@ -189,11 +189,12 @@ jobs:
                     "https://reddit.com/user/rdoursenaud",
                     "https://soundcloud.com/rdoursenaud",
                     "https://stackoverflow.com/users/105822/rdoursenaud",
-                    "https://www.sysexdb.com/about/rdoursenaud",
                     "https://twitter.com/rdoursenaud",
                     "https://x.com/rdoursenaud",
                     "https://www.linkedin.com/in/rdoursenaud",
                     "https://www.openhub.net/accounts/215754",
+                    "https://www.rocketboards.org/foswiki/Main/RaphaelDoursenaud",
+                    "https://www.sysexdb.com/about/rdoursenaud",
                     "https://www.youtube.com/@rdoursenaud",
                 ],
                 "worksFor": [
@@ -339,6 +340,34 @@ jobs:
                 content = content.replace("</head>", f"{ld_tag}\n</head>", 1)
                 html_file.write_text(content, encoding="utf-8")
 
+            def inject_seo_meta(html_file: pathlib.Path, canonical_url: str, description: str | None = None) -> None:
+                content = html_file.read_text(encoding="utf-8")
+
+                # 1. Canonical (remplace si existante, sinon injecte avant </head>)
+                canonical_tag = f'<link rel="canonical" href="{html.escape(canonical_url, quote=True)}" />'
+                if re.search(r'<link[^>]+rel="canonical"', content):
+                    content = re.sub(r'<link[^>]+rel="canonical"[^>]*>', canonical_tag, content, count=1)
+                else:
+                    content = content.replace("</head>", f"{canonical_tag}\n</head>", 1)
+
+                # 2. Meta description + og:description (si spécifique à la page)
+                if description:
+                    escaped_desc = html.escape(description, quote=True)
+                    content = re.sub(
+                        r'<meta[^>]+name="description"[^>]*>',
+                        f'<meta name="description" content="{escaped_desc}" />',
+                        content,
+                        count=1,
+                    )
+                    content = re.sub(
+                        r'<meta[^>]+property="og:description"[^>]*>',
+                        f'<meta property="og:description" content="{escaped_desc}" />',
+                        content,
+                        count=1,
+                    )
+
+                html_file.write_text(content, encoding="utf-8")
+
             # 1. WebSite + Blog sur la racine
             home_target = build_dir / "index.html"
             if home_target.exists():
@@ -369,6 +398,8 @@ jobs:
                     },
                 )
 
+                inject_seo_meta(home_target, f"{domain}/")
+
             # 2. ProfilePage + Person uniquement sur la page CV
             cv_target = build_dir / "pages/cv/index.html"
             if cv_target.exists():
@@ -381,6 +412,11 @@ jobs:
                         "mainEntity": person_schema,
                     },
                 )
+
+            for page in ("cv", "about", "contact"):
+                target = build_dir / f"pages/{page}/index.html"
+                if target.exists():
+                    inject_seo_meta(target, f"{domain}/pages/{page}/")
 
             # 3. TechArticle sur chaque billet de blog (relié via @id)
             # Indexer les frontmatters YAML des billets source (blog/**/*.md)
@@ -401,7 +437,6 @@ jobs:
 
             paris_tz = ZoneInfo("Europe/Paris")
 
-            # 3. TechArticle sur chaque billet de blog
             for html_file in (build_dir / "blog").rglob("index.html"):
                 rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
                 if rel_url == "/blog/":
@@ -454,6 +489,10 @@ jobs:
                     article_schema["keywords"] = all_keywords
 
                 inject_ld(html_file, article_schema)
+
+                # Ne remplace que si la description est différente de la valeur générique du projet
+                page_desc = description if description and description != "Raphaël Doursenaud's Web Space" else None
+                inject_seo_meta(html_file, f"{domain}{rel_url}", page_desc)
             EOF
 
       - name: Append static pages to sitemap
