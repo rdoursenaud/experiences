@@ -75,38 +75,51 @@ jobs:
       - name: Restore static file URLs
         run: |
           python3 - << 'EOF'
-          import pathlib, re, shutil
+          import hashlib, pathlib, re, shutil
 
           build_dir = pathlib.Path("./_build/html")
 
-          # Indexer les fichiers statiques existants (nom exact et nom sans extension)
+          # Indexer les fichiers statiques existants (exact, MD5 et liste complète pour préfixes tronqués à 20 car.)
           exact_map = {}
-          stem_folder = {}
+          md5_map = {}
+          static_files = []
+
           for folder in ("files", "images"):
               base = build_dir / folder
               if base.exists():
-                  for f in base.rglob("*"):
+                  for f in sorted(base.rglob("*")):
                       if f.is_file():
                           rel = "/" + str(f.relative_to(build_dir)).replace("\\", "/")
                           exact_map.setdefault(f.name, rel)
-                          stem_folder.setdefault(f.stem, f.parent)
+                          md5_map[hashlib.md5(f.read_bytes()).hexdigest()] = f
+                          static_files.append(f)
+
+          def find_source_file(stem: str, md5_hash: str):
+              # 1. Correspondance exacte par MD5 (fichier non converti)
+              if md5_hash in md5_map:
+                  return md5_map[md5_hash]
+              # 2. Correspondance exacte ou par préfixe tronqué à 20 caractères (fichier converti en .webp, etc.)
+              for f in static_files:
+                  if f.stem == stem or (len(stem) >= 15 and f.stem.startswith(stem)):
+                      return f
+              return None
 
           def restore_url(match):
               stem, md5_hash, ext = match.group(1), match.group(2), match.group(3)
-              filename = f"{stem}.{ext}"
-              # 1. Le fichier exact existe déjà dans /images ou /files
-              if filename in exact_map:
-                  return exact_map[filename]
-              # 2. MystMD a converti le format (ex: .jpg/.png -> .webp) : copier la version optimisée
-              if stem in stem_folder:
-                  src = build_dir / "_public" / f"{stem}-{md5_hash}.{ext}"
-                  dst = stem_folder[stem] / filename
-                  if src.exists():
+              src = build_dir / "_public" / f"{stem}-{md5_hash}.{ext}"
+              orig = find_source_file(stem, md5_hash)
+
+              if orig is not None:
+                  # Conserver le nom complet d'origine + l'extension optimisée générée par MystMD (.webp, .jpg, etc.)
+                  target_name = f"{orig.stem}.{ext}"
+                  dst = orig.parent / target_name
+                  if src.exists() and not dst.exists():
                       shutil.copy2(src, dst)
-                      rel = "/" + str(dst.relative_to(build_dir)).replace("\\", "/")
-                      exact_map[filename] = rel
-                      return rel
-              return match.group(0)
+                  if dst.exists():
+                      return "/" + str(dst.relative_to(build_dir)).replace("\\", "/")
+
+              filename = f"{stem}.{ext}"
+              return exact_map.get(filename, match.group(0))
 
           for path in build_dir.rglob("*"):
               if path.suffix in {".html", ".json"}:
