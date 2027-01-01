@@ -38,6 +38,10 @@ jobs:
         # https://pypi.org/project/mystmd/
         run: pip install mystmd
 
+      - name: Install PyYAML
+        # https://pypi.org/project/PyYAML/
+        run: pip install pyyaml
+
       - name: Build Site
         run: |
           myst clean -y
