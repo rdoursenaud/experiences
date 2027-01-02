@@ -15,7 +15,7 @@ tags:
 ---
 # Lenovo ThinkPad P51
 
-:::{figure} /images/lenovo-thinkpad-p51-hero.png
+:::{figure} /images/2017-08-31_hero_p51_thinkpad_lenovo.png
 :alt: Lenovo ThinkPad P51 hero shot
 :::
 

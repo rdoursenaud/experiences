@@ -39,7 +39,7 @@ tags:
 
 > Rétro-ingénierie du module routeur du ThinkPad Stack — extraction firmware, accès root, source GPL publiée, portage envisagé.
 
-:::{figure} /images/lenovo-thinkpad-stack-router.png
+:::{figure} /images/2026-10-16_router_thinkpad-stack_lenovo.png
 :alt: Lenovo ThinkPad Stack Router + Disk (Third)
 :::
 

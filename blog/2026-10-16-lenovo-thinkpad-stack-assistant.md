@@ -33,7 +33,7 @@ tags:
 
 > Analyse et rétro-ingénierie du protocole vers le routeur et le projecteur en vue d’un éventuel portage Linux.
 
-:::{figure} /images/lenovo-thinkpad-stack-assistant.png
+:::{figure} /images/2026-10-16_assistant_thinkpad-stack_lenovo.png
 :alt: Lenovo ThinkPad Stack Assistant splash screen
 Splash screen de la version Microsoft Windows.
 :::

@@ -36,11 +36,11 @@ tags:
 
 > Pré-rétro-ingénierie par OSINT — identification matérielle complète avant réception.
 
-:::{figure} /images/lenovo-thinkpad-stack-mobile-projector-overview.jpg
+:::{figure} /images/2026-10-16_overview_mobile-projector_thinkpad-stack_lenovo.jpg
 :alt: Lenovo ThinkPad Stack Mobile Projector overview
 :::
 
-:::{figure} /images/lenovo-thinkpad-stack-mobile-projector-connectors.jpg
+:::{figure} /images/2026-10-16_connectors_mobile-projector_thinkpad-stack_lenovo.jpg
 :alt: Lenovo ThinkPad Stack Mobile Projector connectors
 :::
 

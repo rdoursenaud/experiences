@@ -18,7 +18,7 @@ subject: 'Informatique • IT'
 ---
 # Onyx Boox Max Lumi
 
-:::{figure} /images/onyx-boox-max-lumi.webp
+:::{figure} /images/2026-11-16_max-lumi_onyx-boox.webp
 :alt: Onyx Boox Max Lumi Hero Shot
 :::
 
