@@ -17,6 +17,7 @@
 - [FSF](https://www.fsf.org)
 - [FSFE](https://fsfe.org)
 - [Internet Society](https://www.internetsociety.org)
+- [La Quadrature du Net](https://www.laquadrature.net)
 - [T.T.S.](https://annuaire-entreprises.data.gouv.fr/entreprise/t-t-s-794303743)
 ::::
 

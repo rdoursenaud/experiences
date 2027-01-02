@@ -275,6 +275,11 @@ jobs:
                     },
                     {
                         "@type": "Organization",
+                        "name": "La Quadrature du Net",
+                        "url": "https://www.laquadrature.net",
+                    },
+                    {
+                        "@type": "Organization",
                         "name": "MIDO",
                         "url": "https://mido.readthedocs.io",
                     },
