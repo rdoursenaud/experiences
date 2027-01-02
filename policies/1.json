@@ -1,0 +1,33 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        "http://www.w3.org/ns/tdmrep.jsonld"
+    ],
+    "@type": "Offer",
+    "uid": "https://raphael.doursenaud.fr/policies/1.json",
+    "profile": "http://www.w3.org/ns/tdmrep",
+    "assigner": {
+        "uid": "https://raphael.doursenaud.fr",
+        "vcard:fn": "Raphaël Doursenaud",
+        "vcard:nickname": "rdoursenaud",
+        "vcard:hasEmail": "mailto:raphael+tdm@doursenaud.fr",
+        "vcard:hasAddress": {
+            "vcard:street-address": "16 rue des Cèpes",
+            "vcard:postal-code": "64230",
+            "vcard:locality": "LESCAR",
+            "vcard:country-name": "France"
+        },
+        "vcard:hasTelephone": "tel:+33668482010",
+        "vcard:hasURL": "https://raphael.doursenaud.fr/pages/contact/"
+    },
+    "permission": [
+        {
+            "action": "tdm:mine",
+            "duty": [
+                {
+                    "action": "obtainConsent"
+                }
+            ]
+        }
+    ]
+}

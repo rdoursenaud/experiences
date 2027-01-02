@@ -2,6 +2,6 @@
     {
         "location": "/",
         "tdm-reservation": 1,
-        "tdm-policy": "https://raphael.doursenaud.fr/pages/contact/"
+        "tdm-policy": "https://raphael.doursenaud.fr/policies/1.json"
     }
 ]

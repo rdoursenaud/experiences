@@ -320,6 +320,8 @@ project:
     #- .htaccess
     #- .infomaniak-maintenance.html
     #- .user.ini
+    # RFC 8615
+    # See: https://tools.ietf.org/html/rfc8615
     - .well-known
     ###
     # Bing IndexNow API Key
@@ -329,6 +331,9 @@ project:
     #- humans.txt
     - images
     - keybase.txt
+    # ODRL JSON-LD TDMRep Policy
+    # See: https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/
+    - policies
   exclude:
    - blog/_draft/YYYY-MM-DD-template.md
    - blog/_private/**/*

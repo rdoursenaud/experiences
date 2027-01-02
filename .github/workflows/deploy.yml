@@ -58,7 +58,7 @@ jobs:
           # Keep in sync with `.well-known/tdmrep.json` & tdm headers
           tdm_meta = (
               '<meta name="tdm-reservation" content="1" />\n'
-              '<meta name="tdm-policy" content="https://raphael.doursenaud.fr/pages/contact/" />'
+              '<meta name="tdm-policy" content="https://raphael.doursenaud.fr/policies/1.json" />'
           )
 
           for html_file in build_dir.rglob("*.html"):

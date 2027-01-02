@@ -152,5 +152,5 @@ RedirectMatch 404 /\.git
     # Keep in sync with `.well-known/tdmrep.json` and `<meta>`
     Header set TDM-Reservation "1"
     # Optionnel :
-    Header set TDM-Policy "https://raphael.doursenaud.fr/pages/contact/"
+    Header set TDM-Policy "https://raphael.doursenaud.fr/policies/1.json"
 </IfModule>
