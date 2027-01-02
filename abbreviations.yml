@@ -31,6 +31,7 @@ project:
         CISC: Complex Instruction Set Computer
         CLI: Command Line Interface
         CMJN: Cyan Magenta Jaune Noir
+        COSMIC: null  # Prevents OS from matching
         CPU: Central Processing Unit
         CSS: Cascading Style Sheets
         CUDA: Compute Unified Device Architecture

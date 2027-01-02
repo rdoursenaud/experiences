@@ -147,7 +147,7 @@ le double déclenchement dans tous les cas.
 - Dans un `RUN` `udev`, on ne bloque jamais : `--no-block` partout.
 - Qui monte détermine tout : chemin, propriétaire, éjection. Laissez `udisks2`
   faire le montage, appelez-le au nom de l'utilisateur.
-- Le « déjà branché au démarrage » et le branchement à chaud se traitent par deux chemins
+- Le « déjà branché au démarrage » et le branchement à chaud se traitent par deux chemins
   complémentaires : unité utilisateur (démarrage) et règle `udev` (à chaud).
 - `sudo` n'est pas nécessaire pour joindre un user manager :
  `systemctl -M user@.host --user` suffit, même depuis `udev`.
