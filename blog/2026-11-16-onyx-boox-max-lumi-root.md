@@ -102,7 +102,7 @@ According to `CPU-Z` for Android, version `1.60` and `Device Info HW`, version `
 
 From: https://www.mobileread.com/forums/showpost.php?p=4398763&postcount=2
 
-- Endpoint: http://data.onyx-international.cn/api/firmware/update?where=%7B%22buildNumber%22:0,%22buildType%22:%22user%22,%22deviceMAC%22:%22%22,%22lang%22:%22en_US%22,%22model%22:%22MaxLumi%22,%22submodel%22:%22%22,%22fingerprint%22:%22%22%7D
+- Endpoint: http://data.onyx-international.cn/api/firmware/update?where=%7B%22buildNumber%22:0,%22buildType%22:%22user%22,%22deviceMAC%22:%22%22,%22lang%22:%22en_US%22,%22model%22:%22MaxLumi%22,%22submodel%22:%22%22,%22fingerprint%22:%22%22%7D  
   Decodes to `http://data.onyx-international.cn/api/firmware/update?where={"buildNumber":0,"buildType":"user","deviceMAC":"","lang":"en_US","model":"MaxLumi","submodel":"","fingerprint":""}`
 - Download http://firmware-us-volc.boox.com/382647ca3866d28d1c3a519c8f1d62e6/update.upx
 
@@ -130,7 +130,7 @@ Generates an unencrypted `update.zip` file.
 
 ##### From Firehose
 
-`prog_emmc_ufs_firehose_Sdm636_ddr.elf`?
+`prog_emmc_ufs_firehose_Sdm636_ddr.elf`?  
 MD5: `206f007e7a247b5a4e64419aa4cb403a`
 
 Source: https://github.com/OneLabsTools/Programmers/blob/master/prog_emmc_ufs_firehose_Sdm636_ddr.elf
@@ -163,19 +163,23 @@ fastboot reboot
 
 ## Magisk patch
 
-Download latest release. Mine is `Magisk-v31.1.apk`.
+1. Download latest release. Mine is `Magisk-v31.1.apk`.
 
-Install: `adb install Magisk-v31.1.apk`
+2. Install: `adb install Magisk-v31.1.apk`
 
-Set storage permissions to allowed for Magisk.
+3. Set storage permissions to allowed for Magisk.
+
+4. Push `boot.img`:
 
 ```sh
 adb push boot.img /sdcard/Download/
 ```
 
-Execute Install from Magisk App on the device.
+5. Execute Install from Magisk App on the device.
 
-```
+6. Pull patched image:
+
+```sh
 adb pull /sdcard/Download/magisk_patched-31100_NjZud.img ./
 ```
 
@@ -187,7 +191,7 @@ fastboot boot magisk_patched-31100_NjZud.img
 
 ### Permissions
 
-Enable root for adb shell:  
+Enable `root` for `adb shell`:  
 Magisk -> Super-utilisateur -> + -> Shell (com.android.shell) -> Tick
 
 ```sh
