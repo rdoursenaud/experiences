@@ -147,4 +147,10 @@ RedirectMatch 404 /\.git
     <If "%{REQUEST_URI} =~ m#^/(files|build)/#">
         Header set Content-Disposition "attachment"
     </If>
+
+    # Text and Data Mining (TDM)
+    # Keep in sync with `.well-known/tdmrep.json` and `<meta>`
+    Header set TDM-Reservation "1"
+    # Optionnel :
+    Header set TDM-Policy "https://raphael.doursenaud.fr/pages/contact/"
 </IfModule>
