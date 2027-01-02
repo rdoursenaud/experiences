@@ -70,7 +70,7 @@ Base64
 
 Bibliothèque
 : Une collection de routines, qui peuvent être déjà compilées et prêtes à être utilisées par des programmes. Les bibliothèques sont enregistrées dans des fichiers semblables, voire identiques aux fichiers de programmes, sous la forme d’une collection de fichiers de code objet rassemblés accompagnée d’un index permettant de retrouver facilement chaque routine. Le mot « librairie » est souvent utilisé pour désigner une bibliothèque logicielle. Il s’agit d’un anglicisme dû au faux-ami library.  
-Les bibliothèques sont apparues dans les années 1950, et sont devenues un sujet incontournable de programmation. Elles sont utilisées pour réaliser des interfaces de programmation, des framework, des plugins ainsi que des langages de programmation. Les routines contenues dans les bibliothèques sont typiquement en rapport avec des opérations fréquentes en programmation : manipulation des interfaces utilisateur, manipulation des bases de données ou calculs mathématiques.  
+Les bibliothèques sont apparues dans les années 1950, et sont devenues un sujet incontournable de programmation. Elles sont utilisées pour réaliser des interfaces de programmation, des framework, des plugins ainsi que des langages de programmation. Les routines contenues dans les bibliothèques sont typiquement en rapport avec des opérations fréquentes en programmation : manipulation des interfaces utilisateur, manipulation des bases de données ou calculs mathématiques.  
 Les bibliothèques sont manipulées par l’éditeur de lien et le système d’exploitation. Les manipulations sont différentes suivant que la bibliothèque est statique ou partagée. Les emplacements et les noms des bibliothèques varient selon les systèmes d’exploitation.  
 [Source](https://fr.wikipedia.org/wiki/Biblioth%C3%A8que_logicielle)
 
@@ -241,7 +241,7 @@ Introspection
 [Source](<https://fr.wikipedia.org/wiki/R%C3%A9flexion_(informatique)>)
 
 iOS
-: Un système d’exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits. Il gère de nombreux appareils tels que l’iPhone, l’iPod touch et fonctionnait sur les iPad jusqu’en 2019. Il s’agit du deuxième système d’exploitation mobile le plus installé au monde, après {term}`Android`. Basé sur le noyau XNU comme Darwin ou macOS, il constitue la base de trois autres systèmes d’exploitation : iPadOS, tvOS, watchOS. Il s’agit d’un logiciel propriétaire, bien que certaines parties soient en {term}`open source` sous la licence Apple Public Source License et d’autres licences.  
+: Un système d’exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits. Il gère de nombreux appareils tels que l’iPhone, l’iPod touch et fonctionnait sur les iPad jusqu’en 2019. Il s’agit du deuxième système d’exploitation mobile le plus installé au monde, après {term}`Android`. Basé sur le noyau XNU comme Darwin ou macOS, il constitue la base de trois autres systèmes d’exploitation : iPadOS, tvOS, watchOS. Il s’agit d’un logiciel propriétaire, bien que certaines parties soient en {term}`open source` sous la licence Apple Public Source License et d’autres licences.  
 [Source](https://fr.wikipedia.org/wiki/IOS)  
 [Site officiel](https://www.apple.com/fr/os/ios/)
 
@@ -558,7 +558,10 @@ Studio Pro
 
 :::{glossary}
 Cloud
-: Le cloud computing, en français l’informatique en nuage (ou encore l’infonuagique au Canada), est la pratique consistant à utiliser des serveurs informatiques à distance, hébergés dans des centres de données connectés à Internet pour stocker, gérer et traiter des données, plutôt qu’un serveur local ou un ordinateur personnel. Les principaux services proposés en cloud computing sont le SaaS (software as a Service), le PaaS (platform as a Service) et le IaaS (infrastructure as a service) ou le MBaaS (mobile backend as a service). On distingue généralement trois types de cloud : le cloud public — accessible par Internet —, le cloud d’entreprise ou privé — accessible uniquement sur un réseau privé —, le cloud intermédiaire ou hybride — qui est une combinaison entre le cloud public et le cloud privé.
+: Le cloud computing, en français l’informatique en nuage (ou encore l’infonuagique au Canada), est la pratique consistant à utiliser des serveurs informatiques à distance, hébergés dans des centres de données connectés à Internet pour stocker, gérer et traiter des données, plutôt qu’un serveur local ou un ordinateur personnel. Les principaux services proposés en cloud computing sont le SaaS (software as a Service), le PaaS (platform as a Service) et le IaaS (infrastructure as a service) ou le MBaaS (mobile backend as a service). On distingue généralement trois types de cloud :
+- le cloud public, accessible par Internet
+- le cloud d’entreprise ou privé, accessible uniquement sur un réseau privé
+- le cloud intermédiaire ou hybride, qui est une combinaison entre le cloud public et le cloud privé.  
 [Source](https://fr.wikipedia.org/wiki/Cloud_computing)
 
 Coopérative
@@ -578,7 +581,7 @@ Logiciel Libre
 [Source](https://fr.wikipedia.org/wiki/Mouvement_du_logiciel_libre)
 
 Mention
-: Distinction attribuée par le jury lors de l’obtention d’un diplôme français (comme le Baccalauréat ou le BTS), basée sur la moyenne générale des notes obtenues aux examens. Contrairement aux distinctions universitaires internationales utilisant le latin (Cum Laude, etc.), le système éducatif français utilise des qualificatifs : Assez Bien (12-14), Bien (14-16) et Très Bien (>16). Ils témoignent d’un niveau d’excellence technique et théorique supérieur à la simple validation du diplôme.  
+: Distinction attribuée par le jury lors de l’obtention d’un diplôme français (comme le Baccalauréat ou le BTS), basée sur la moyenne générale des notes obtenues aux examens. Contrairement aux distinctions universitaires internationales utilisant le latin (Cum Laude, etc.), le système éducatif français utilise des qualificatifs : Assez Bien (12-14), Bien (14-16) et Très Bien (>16). Ils témoignent d’un niveau d’excellence technique et théorique supérieur à la simple validation du diplôme.  
 [Source](https://fr.wikipedia.org/wiki/Mention_honorifique)
 
 Open Source
@@ -596,8 +599,8 @@ Protocole
     - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
 - Informatique/ électronique :
     - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
-    - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
-- Sciences : protocole d’expérimentation ;  
+    - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
+- Sciences : protocole d’expérimentation ;  
 [Source](https://fr.wikipedia.org/wiki/Protocole)
 
 Souveraineté Numérique
