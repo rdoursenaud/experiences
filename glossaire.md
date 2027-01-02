@@ -591,13 +591,13 @@ Print
 
 Protocole
 : On nomme protocole les conventions qui facilitent une communication ou des interactions sans faire directement partie du sujet de la communication elle-même. Ce terme est utilisé dans plusieurs domaines :
-    - Arts :
-        - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
-        - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
-    - Informatique/ électronique :
-        - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
-        - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
-    - Sciences : protocole d’expérimentation ;
+- Arts :
+    - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
+    - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
+- Informatique/ électronique :
+    - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
+    - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
+- Sciences : protocole d’expérimentation ;  
 [Source](https://fr.wikipedia.org/wiki/Protocole)
 
 Souveraineté Numérique
