@@ -559,9 +559,9 @@ Studio Pro
 :::{glossary}
 Cloud
 : Le cloud computing, en français l’informatique en nuage (ou encore l’infonuagique au Canada), est la pratique consistant à utiliser des serveurs informatiques à distance, hébergés dans des centres de données connectés à Internet pour stocker, gérer et traiter des données, plutôt qu’un serveur local ou un ordinateur personnel. Les principaux services proposés en cloud computing sont le SaaS (software as a Service), le PaaS (platform as a Service) et le IaaS (infrastructure as a service) ou le MBaaS (mobile backend as a service). On distingue généralement trois types de cloud :
-- le cloud public, accessible par Internet
-- le cloud d’entreprise ou privé, accessible uniquement sur un réseau privé
-- le cloud intermédiaire ou hybride, qui est une combinaison entre le cloud public et le cloud privé.  
+    - le cloud public, accessible par Internet
+    - le cloud d’entreprise ou privé, accessible uniquement sur un réseau privé
+    - le cloud intermédiaire ou hybride, qui est une combinaison entre le cloud public et le cloud privé.  
 [Source](https://fr.wikipedia.org/wiki/Cloud_computing)
 
 Coopérative
@@ -594,13 +594,13 @@ Print
 
 Protocole
 : On nomme protocole les conventions qui facilitent une communication ou des interactions sans faire directement partie du sujet de la communication elle-même. Ce terme est utilisé dans plusieurs domaines :
-- Arts :
-    - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
-    - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
-- Informatique/ électronique :
-    - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
-    - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
-- Sciences : protocole d’expérimentation ;  
+    - Arts :
+        - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
+        - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
+    - Informatique/ électronique :
+        - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
+        - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
+    - Sciences : protocole d’expérimentation ;  
 [Source](https://fr.wikipedia.org/wiki/Protocole)
 
 Souveraineté Numérique
