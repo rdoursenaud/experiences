@@ -1,5 +1,6 @@
 ---
-#abbreviations:  # Optional
+abbreviations:  # Optional
+    MAC: Media Access Control
 #  <Term>: <Expanded Term>
 date: '2026-11-16'
 #downloads:  # Optional
