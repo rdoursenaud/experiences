@@ -18,13 +18,17 @@ subject: 'Informatique • IT'
 ---
 # Onyx Boox Max Lumi
 
-Version: `2023-12-12_20-35_3.5_4687b1901` (1,6 GB)
+:::{figure} /images/onyx-boox-max-lumi.webp
+:alt: Onyx Boox Max Lumi Hero Shot
+:::
+
+Version: `2023-12-12_20-35_3.5_4687b1901` (1,6 GB)
 
 MAC: `00:2a:64:1c:c0:b7`
 
 ## Tech specs
 
-According to `CPU-Z` for Android, version `1.60` and `Device Info HW`, version `5.25.0`
+> According to `CPU-Z` for Android, version `1.60` and `Device Info HW`, version `5.25.0`.
 
 ### SoC
 
@@ -50,7 +54,7 @@ According to `CPU-Z` for Android, version `1.60` and `Device Info HW`, version `
 - Screen resolution: `1650x2200`
 - Screen density: `206 dpi`
 - RAM: `4 GB` (`3744 MB`)
-- Storage: `64 GB` (`49,54 GB` useable)
+- Storage: `64 GB` (`49,54 GB` useable)  
 
 - Touchscreen: `pt_i2c_adapter`
 - Audio: `aw881xx_smartpa`
