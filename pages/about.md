@@ -1,8 +1,9 @@
 ---
 date: 2026-09-15
 site:
-  hide_authors: true
+    hide_authors: true
 ---
+
 # À propos
 
 ### Éditeur
@@ -26,6 +27,7 @@ FRANCE
 ![MyST Markdown logo](/images/logos/mystmd/logo-wide.svg)
 
 > Un {term}`Logiciel Libre` sous licence MIT.
+
 :::
 
 ### Hébergement
@@ -37,6 +39,7 @@ FRANCE
 
 > Hébergeur suisse, conforme au RGPD et à la loi fédérale sur la protection des données.  
 > Données stockées en Suisse (Genève).
+
 :::
 
 ### Données personnelles
@@ -44,7 +47,7 @@ FRANCE
 > Conformément aux articles 38 et suivants de la loi n°78-17 du
 > 6 janvier  1978 relative à l’informatique, aux fichiers et aux libertés,
 > l’usager du service dispose d’un droit d’accès, de modification,
-> de rectification et d’opposition sur les données qui le concernent 
+> de rectification et d’opposition sur les données qui le concernent
 > qu’il peut exercer à tout moment par écrit à l’adresse de l’éditeur.
 
 ### Données de connexion

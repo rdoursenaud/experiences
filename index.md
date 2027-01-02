@@ -1,7 +1,8 @@
 ---
 site:
-  hide_authors: true
+    hide_authors: true
 ---
+
 # raphael.doursenaud.fr
 
 % TODO

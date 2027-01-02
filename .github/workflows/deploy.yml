@@ -1,555 +1,567 @@
 name: Deployment
 
 concurrency:
-  group: production
-  cancel-in-progress: true
+    group: production
+    cancel-in-progress: true
 
 on:
-  push:
-    branches:
-      - main
-  workflow_dispatch:
+    push:
+        branches:
+            - main
+    workflow_dispatch:
 
 jobs:
-  deployment:
-    runs-on: ubuntu-latest
-    environment: production
-    env:
-       KEY: cae9ecd4b99e47a483db5fce7e5cd04a
+    deployment:
+        runs-on: ubuntu-latest
+        environment: production
+        env:
+            KEY: cae9ecd4b99e47a483db5fce7e5cd04a
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
+            - name: Setup Python
+              uses: actions/setup-python@v7
+              with:
+                  python-version: "3.14"
 
-      - name: Upgrade PIP
-        run: python -m pip install --upgrade pip
+            - name: Upgrade PIP
+              run: python -m pip install --upgrade pip
 
-      - name: Install image toolchain for MystMD
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends webp imagemagick inkscape
+            - name: Install image toolchain for MystMD
+              run: |
+                  sudo apt-get update -qq
+                  sudo apt-get install -y --no-install-recommends webp imagemagick inkscape
 
-      - name: Install MySTMD
-        # https://pypi.org/project/mystmd/
-        run: pip install mystmd
+            - name: Install MySTMD
+              # https://pypi.org/project/mystmd/
+              run: pip install mystmd
 
-      - name: Install PyYAML
-        # https://pypi.org/project/PyYAML/
-        run: pip install pyyaml
+            - name: Install PyYAML
+              # https://pypi.org/project/PyYAML/
+              run: pip install pyyaml
 
-      - name: Build Site
-        run: |
-          myst clean -y
-          myst build --ci --html
+            - name: Build Site
+              run: |
+                  myst clean -y
+                  myst build --ci --html
 
-      - name: Inline critical CSS, strip hydration warning and add TDM meta
-        run: |
-          python3 - << 'EOF'
-          import pathlib, re
+            - name: Inline critical CSS, strip hydration warning and add TDM meta
+              run: |
+                  python3 - << 'EOF'
+                  import pathlib, re
 
-          build_dir = pathlib.Path("./_build/html")
-          css_file = next((build_dir / "_assets").glob("root-*.css"))
-          inline_css = f"<style>{css_file.read_text(encoding='utf-8')}</style>"
-          # Keep in sync with `.well-known/tdmrep.json` & tdm headers
-          tdm_meta = (
-              '<meta name="tdm-reservation" content="1" />\n'
-              '<meta name="tdm-policy" content="https://raphael.doursenaud.fr/policies/1.json" />'
-          )
-
-          for html_file in build_dir.rglob("*.html"):
-              html = html_file.read_text(encoding="utf-8")
-              html = re.sub(
-                  r'<link[^>]+href="[^"]*/_assets/root-[^"]+\.css"[^>]*>',
-                  lambda _: inline_css,
-                  html,
-              )
-              html = re.sub(
-                  r'<div[^>]*>(?:(?!<div).)*?Site not loading correctly\?.*?</div>',
-                  "",
-                  html,
-                  flags=re.DOTALL,
-              )
-              if 'name="tdm-reservation"' not in html:
-                  html = html.replace("</head>", f"{tdm_meta}\n</head>", 1)
-              html_file.write_text(html, encoding="utf-8")
-          EOF
-
-      - name: Restore static file URLs
-        run: |
-          python3 - << 'EOF'
-          import hashlib, pathlib, re, shutil
-
-          build_dir = pathlib.Path("./_build/html")
-          public_dir = build_dir / "_public"
-
-          # Indexer les fichiers statiques existants (exact, MD5 et liste complète pour préfixes tronqués à 20 car.)
-          exact_map = {}
-          md5_map = {}
-          static_files = []
-
-          for folder in ("files", "images"):
-              base = build_dir / folder
-              if base.exists():
-                  for f in sorted(base.rglob("*")):
-                      if f.is_file():
-                          rel = "/" + str(f.relative_to(build_dir)).replace("\\", "/")
-                          exact_map.setdefault(f.name, rel)
-                          md5_map[hashlib.md5(f.read_bytes()).hexdigest()] = f
-                          static_files.append(f)
-
-          def find_source_file(stem: str, md5_hash: str):
-              if md5_hash in md5_map:
-                  return md5_map[md5_hash]
-              for f in static_files:
-                  if f.stem == stem or (len(stem) >= 15 and f.stem.startswith(stem)):
-                      return f
-              return None
-
-          def restore_url(match):
-              stem, md5_hash, ext = match.group(1), match.group(2), match.group(3)
-              orig = find_source_file(stem, md5_hash)
-
-              if orig is not None:
-                  # 1. Privilégier la variante .webp optimisée générée par MystMD dans _public/
-                  if "images" in orig.parts:
-                      webp_candidates = sorted(public_dir.glob(f"{stem}-*.webp"))
-                      if webp_candidates:
-                          dst_webp = orig.parent / f"{orig.stem}.webp"
-                          if not dst_webp.exists():
-                              shutil.copy2(webp_candidates[0], dst_webp)
-                          return "/" + str(dst_webp.relative_to(build_dir)).replace("\\", "/")
-
-                  # 2. Sinon, copier le fichier trouvé dans _public/ sous son nom complet d'origine
-                  src = public_dir / f"{stem}-{md5_hash}.{ext}"
-                  dst = orig.parent / f"{orig.stem}.{ext}"
-                  if src.exists() and not dst.exists():
-                      shutil.copy2(src, dst)
-                  if dst.exists():
-                      return "/" + str(dst.relative_to(build_dir)).replace("\\", "/")
-
-              filename = f"{stem}.{ext}"
-              return exact_map.get(filename, match.group(0))
-
-          # Réécrire tous les liens dans .html et .json
-          for path in build_dir.rglob("*"):
-              if path.suffix in {".html", ".json"}:
-                  text = path.read_text(encoding="utf-8")
-                  patched = re.sub(
-                      r"/_public/([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)",
-                      restore_url,
-                      text,
+                  build_dir = pathlib.Path("./_build/html")
+                  css_file = next((build_dir / "_assets").glob("root-*.css"))
+                  inline_css = f"<style>{css_file.read_text(encoding='utf-8')}</style>"
+                  # Keep in sync with `.well-known/tdmrep.json` & tdm headers
+                  tdm_meta = (
+                      '<meta name="tdm-reservation" content="1" />\n'
+                      '<meta name="tdm-policy" content="https://raphael.doursenaud.fr/policies/1.json" />'
                   )
-                  if patched != text:
-                      path.write_text(patched, encoding="utf-8")
 
-          # Supprimer les fichiers restaurés dans _public/ pour ne pas les uploader inutilement via rsync
-          if public_dir.exists():
-              for f in list(public_dir.glob("*")):
-                  if f.is_file():
-                      m = re.match(r"^([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)$", f.name)
-                      if m and find_source_file(m.group(1), m.group(2)) is not None:
-                          f.unlink()
-              if not any(public_dir.iterdir()):
-                  public_dir.rmdir()
-          EOF
+                  for html_file in build_dir.rglob("*.html"):
+                      html = html_file.read_text(encoding="utf-8")
+                      html = re.sub(
+                          r'<link[^>]+href="[^"]*/_assets/root-[^"]+\.css"[^>]*>',
+                          lambda _: inline_css,
+                          html,
+                      )
+                      html = re.sub(
+                          r'<div[^>]*>(?:(?!<div).)*?Site not loading correctly\?.*?</div>',
+                          "",
+                          html,
+                          flags=re.DOTALL,
+                      )
+                      if 'name="tdm-reservation"' not in html:
+                          html = html.replace("</head>", f"{tdm_meta}\n</head>", 1)
+                      html_file.write_text(html, encoding="utf-8")
+                  EOF
 
-      - name: Inject JSON-LD structured data
-        run: |
-            python3 - << 'EOF'
-            from datetime import datetime
-            import html, json, pathlib, re, yaml
-            from zoneinfo import ZoneInfo
+            - name: Fix URLs
+              run: |
+                  # 0. pre.render → domaine
+                  grep -RlE "http://pre.render" ./_build/html/ \
+                    | xargs -r sed -i -E 's|http://pre.render|https://raphael.doursenaud.fr|g'
+                  # 1. localhost → domaine
+                  grep -RlE "http://localhost:3[0-9]{3}" ./_build/html/ \
+                    | xargs -r sed -i -E 's|http://localhost:3[0-9]{3}|https://raphael.doursenaud.fr|g'
+                  # 2. slash final sur les <loc> du sitemap qui n'en ont pas
+                  sed -i -E 's|(<loc>https://raphael\.doursenaud\.fr[^<]*[^/])</loc>|\1/</loc>|g' \
+                    ./_build/html/sitemap.xml
 
-            build_dir = pathlib.Path("./_build/html")
-            domain = "https://raphael.doursenaud.fr"
-            author_id = f"{domain}/#author"
+            - name: Restore static file URLs
+              run: |
+                  python3 - << 'EOF'
+                  import hashlib, pathlib, re, shutil
 
-            person_schema = {
-                "@type": "Person",
-                "@id": author_id,
-                "name": "Raphaël Doursenaud",
-                "alternateName": "rdoursenaud",
-                "url": f"{domain}/pages/cv/",
-                "image": f"{domain}/images/avatar.webp",
-                "jobTitle": "Co-fondateur, Président & Responsable Technique — Architecte Cloud & R&D Hardware/Software",
-                "description": "Ingénierie systèmes, électronique, rétro-ingénierie matérielle/protocolaire, logiciel libre (Python, Rust, C, Linux) et production audiovisuelle.",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Pau",
-                    "postalCode": "64000",
-                    "addressCountry": "FR",
-                },
-                "sameAs": [
-                    "https://aur.archlinux.org/account/rdoursenaud",
-                    "https://doc.ubuntu-fr.org/utilisateurs/raph",
-                    "https://github.com/rdoursenaud",
-                    "https://gitlab.com/rdoursenaud",
-                    "https://keybase.io/rdoursenaud",
-                    "https://linuxfr.org/users/rdoursenaud/",
-                    "https://mamot.fr/@rdoursenaud",
-                    "https://pypi.org/user/rdoursenaud/",
-                    "https://reddit.com/user/rdoursenaud",
-                    "https://soundcloud.com/rdoursenaud",
-                    "https://stackoverflow.com/users/105822/rdoursenaud",
-                    "https://twitter.com/rdoursenaud",
-                    "https://x.com/rdoursenaud",
-                    "https://www.linkedin.com/in/rdoursenaud",
-                    "https://www.openhub.net/accounts/215754",
-                    "https://www.rocketboards.org/foswiki/Main/RaphaelDoursenaud",
-                    "https://www.sysexdb.com/about/rdoursenaud",
-                    "https://www.youtube.com/@rdoursenaud",
-                ],
-                "worksFor": [
-                    {
-                        "@type": "Organization",
-                        "name": "GPC.solutions SAS",
-                        "legalName": "GPC.SOLUTIONS",
-                        "foundingDate": "2010-12-07",
-                        "taxID": "528995921",
-                        "vatID": "FR69528995921",
-                        "url": "https://gpcsolutions.fr",
-                        "sameAs": [
-                            "https://annuaire-entreprises.data.gouv.fr/entreprise/gpc-solutions-gpc-solutions-528995921",
-                            "https://github.com/gpcsolutions",
-                        ],
-                        "address": {
-                            "@type": "PostalAddress",
-                            "streetAddress": "16 avenue Léon Blum",
-                            "addressLocality": "Pau",
-                            "postalCode": "64000",
-                            "addressCountry": "FR",
-                        },
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "EMA Tech.",
-                        "parentOrganization": {
-                            "@id": "https://gpcsolutions.fr",
-                        },
-                        "url": "https://ematech.fr",
-                        "sameAs": [
-                            "https://github.com/ematech",
-                        ],
-                        "address": {
-                            "@type": "PostalAddress",
-                            "streetAddress": "43 avenue de la Résistance",
-                            "addressLocality": "Pau",
-                            "postalCode": "64000",
-                            "addressCountry": "FR",
-                        },
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "refuge.coop",
-                        "url": "https://refuge.coop",
-                    },
-                ],
-                "memberOf": [
-                    {
-                        "@type": "Organization",
-                        "name": "APRIL",
-                        "url": "https://april.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "Audio Engineering Society",
-                        "url": "https://aes.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "EFF",
-                        "url": "https://www.eff.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "FSF",
-                        "url": "https://www.fsf.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "FSFE",
-                        "url": "https://fsfe.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "Internet Society",
-                        "url": "https://www.internetsociety.org",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "La Quadrature du Net",
-                        "url": "https://www.laquadrature.net",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "MIDO",
-                        "url": "https://mido.readthedocs.io",
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "T.T.S.",
-                        "identifier": "W643003526",
-                        "taxID": "794303743",
-                        "foundingDate": "2008-11-25",
-                        "sameAs": [
-                            "https://annuaire-entreprises.data.gouv.fr/entreprise/t-t-s-794303743",
-                        ],
-                    },
+                  build_dir = pathlib.Path("./_build/html")
+                  public_dir = build_dir / "_public"
 
-                ],
-                "hasCredential": [
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "credentialCategory": "certification",
-                        "name": "Google Cloud Certified Professional Cloud Architect",
-                        "url": "https://www.credential.net/0189rifr",
-                    },
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "credentialCategory": "certification",
-                        "name": "Hurricane Electric IPv6 Certification — Niveau Sage",
-                        "url": "https://ipv6.he.net/certification/scoresheet.php?pass_name=gpcsolutions",
-                    },
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "credentialCategory": "degree",
-                        "name": "BTS Audiovisuel option Son",
-                    },
-                    {
-                        "@type": "EducationalOccupationalCredential",
-                        "credentialCategory": "degree",
-                        "name": "Baccalauréat STI Génie Électronique",
-                    },
-                ],
-                "knowsAbout": [
-                    "MIDI",
-                    "Protocols",
-                    "Linux",
-                    "Python",
-                    "Rust",
-                    "C",
-                    "Reverse Engineering",
-                    "Electronics",
-                    "Audio Engineering",
-                    "Google Cloud Platform",
-                    "IPv6",
-                    "Wireshark",
-                    "HiQnet",
-                    "Dolibarr",
-                    "MIDO",
-                ],
-                "knowsLanguage": ["fr", "en", "es", "ja"],
-            }
+                  # Indexer les fichiers statiques existants (exact, MD5 et liste complète pour préfixes tronqués à 20 car.)
+                  exact_map = {}
+                  md5_map = {}
+                  static_files = []
 
-            def inject_ld(html_file: pathlib.Path, payload: dict) -> None:
-                content = html_file.read_text(encoding="utf-8")
-                ld_tag = f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
-                content = content.replace("</head>", f"{ld_tag}\n</head>", 1)
-                html_file.write_text(content, encoding="utf-8")
+                  for folder in ("files", "images"):
+                      base = build_dir / folder
+                      if base.exists():
+                          for f in sorted(base.rglob("*")):
+                              if f.is_file():
+                                  rel = "/" + str(f.relative_to(build_dir)).replace("\\", "/")
+                                  exact_map.setdefault(f.name, rel)
+                                  md5_map[hashlib.md5(f.read_bytes()).hexdigest()] = f
+                                  static_files.append(f)
 
-            def inject_seo_meta(html_file: pathlib.Path, canonical_url: str, description: str | None = None) -> None:
-                content = html_file.read_text(encoding="utf-8")
+                  def find_source_file(stem: str, md5_hash: str):
+                      if md5_hash in md5_map:
+                          return md5_map[md5_hash]
+                      for f in static_files:
+                          if f.stem == stem or (len(stem) >= 15 and f.stem.startswith(stem)):
+                              return f
+                      return None
 
-                # 1. Canonical (remplace si existante, sinon injecte avant </head>)
-                canonical_tag = f'<link rel="canonical" href="{html.escape(canonical_url, quote=True)}" />'
-                if re.search(r'<link[^>]+rel="canonical"', content):
-                    content = re.sub(r'<link[^>]+rel="canonical"[^>]*>', canonical_tag, content, count=1)
-                else:
-                    content = content.replace("</head>", f"{canonical_tag}\n</head>", 1)
+                  def restore_url(match):
+                      stem, md5_hash, ext = match.group(1), match.group(2), match.group(3)
+                      orig = find_source_file(stem, md5_hash)
 
-                # 2. Meta description + og:description (si spécifique à la page)
-                if description:
-                    escaped_desc = html.escape(description, quote=True)
-                    content = re.sub(
-                        r'<meta[^>]+name="description"[^>]*>',
-                        f'<meta name="description" content="{escaped_desc}" />',
-                        content,
-                        count=1,
-                    )
-                    content = re.sub(
-                        r'<meta[^>]+property="og:description"[^>]*>',
-                        f'<meta property="og:description" content="{escaped_desc}" />',
-                        content,
-                        count=1,
-                    )
+                      if orig is not None:
+                          # 1. Privilégier la variante .webp optimisée générée par MystMD dans _public/
+                          if "images" in orig.parts:
+                              webp_candidates = sorted(public_dir.glob(f"{stem}-*.webp"))
+                              if webp_candidates:
+                                  dst_webp = orig.parent / f"{orig.stem}.webp"
+                                  if not dst_webp.exists():
+                                      shutil.copy2(webp_candidates[0], dst_webp)
+                                  return "/" + str(dst_webp.relative_to(build_dir)).replace("\\", "/")
 
-                html_file.write_text(content, encoding="utf-8")
+                          # 2. Sinon, copier le fichier trouvé dans _public/ sous son nom complet d'origine
+                          src = public_dir / f"{stem}-{md5_hash}.{ext}"
+                          dst = orig.parent / f"{orig.stem}.{ext}"
+                          if src.exists() and not dst.exists():
+                              shutil.copy2(src, dst)
+                          if dst.exists():
+                              return "/" + str(dst.relative_to(build_dir)).replace("\\", "/")
 
-            # 1. WebSite + Blog sur la racine
-            home_target = build_dir / "index.html"
-            if home_target.exists():
-                inject_ld(
-                    home_target,
-                    {
-                        "@context": "https://schema.org",
-                        "@graph": [
-                            {
-                                "@type": "WebSite",
-                                "@id": f"{domain}/#website",
-                                "url": f"{domain}/",
-                                "name": "Expériences ◆ Experiments",
-                                "description": "Raphaël Doursenaud's Web Space",
-                                "inLanguage": ["fr", "en"],
-                                "publisher": {"@id": author_id},
-                            },
-                            {
-                                "@type": "Blog",
-                                "@id": f"{domain}/#blog",
-                                "url": f"{domain}/",
-                                "name": "Expériences ◆ Experiments",
-                                "isPartOf": {"@id": f"{domain}/#website"},
-                                "author": {"@id": author_id},
-                                "publisher": {"@id": author_id},
-                            },
-                        ],
-                    },
-                )
+                      filename = f"{stem}.{ext}"
+                      return exact_map.get(filename, match.group(0))
 
-                inject_seo_meta(home_target, f"{domain}/")
+                  # Réécrire tous les liens dans .html et .json
+                  for path in build_dir.rglob("*"):
+                      if path.suffix in {".html", ".json"}:
+                          text = path.read_text(encoding="utf-8")
+                          patched = re.sub(
+                              r"/_public/([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)",
+                              restore_url,
+                              text,
+                          )
+                          if patched != text:
+                              path.write_text(patched, encoding="utf-8")
 
-            # 2. ProfilePage + Person uniquement sur la page CV
-            cv_target = build_dir / "pages/cv/index.html"
-            if cv_target.exists():
-                inject_ld(
-                    cv_target,
-                    {
-                        "@context": "https://schema.org",
-                        "@type": "ProfilePage",
-                        "url": f"{domain}/pages/cv/",
-                        "mainEntity": person_schema,
-                    },
-                )
+                  # Supprimer les fichiers restaurés dans _public/ pour ne pas les uploader inutilement via rsync
+                  if public_dir.exists():
+                      for f in list(public_dir.glob("*")):
+                          if f.is_file():
+                              m = re.match(r"^([^/\"'\\]+)-([0-9a-f]{32})\.([a-zA-Z0-9]+)$", f.name)
+                              if m and find_source_file(m.group(1), m.group(2)) is not None:
+                                  f.unlink()
+                      if not any(public_dir.iterdir()):
+                          public_dir.rmdir()
+                  EOF
 
-            for page in ("cv", "about", "contact"):
-                target = build_dir / f"pages/{page}/index.html"
-                if target.exists():
-                    inject_seo_meta(target, f"{domain}/pages/{page}/")
+            - name: Inject JSON-LD structured data
+              run: |
+                  python3 - << 'EOF'
+                  from datetime import datetime
+                  import html, json, pathlib, re, yaml
+                  from zoneinfo import ZoneInfo
 
-            # 3. TechArticle sur chaque billet de blog (relié via @id)
-            # Indexer les frontmatters YAML des billets source (blog/**/*.md)
-            md_meta = {}
-            for md_file in pathlib.Path("./blog").rglob("*.md"):
-                raw = md_file.read_text(encoding="utf-8")
-                if raw.startswith("---\n"):
-                    parts = raw.split("\n---\n", 1)
-                    if len(parts) == 2:
-                        md_meta[md_file.stem] = yaml.safe_load(parts[0][4:]) or {}
+                  build_dir = pathlib.Path("./_build/html")
+                  domain = "https://raphael.doursenaud.fr"
+                  author_id = f"{domain}/#author"
 
-            author_ref = {
-                "@type": "Person",
-                "@id": author_id,
-                "name": "Raphaël Doursenaud",
-                "url": f"{domain}/pages/cv/",
-            }
+                  person_schema = {
+                      "@type": "Person",
+                      "@id": author_id,
+                      "name": "Raphaël Doursenaud",
+                      "alternateName": "rdoursenaud",
+                      "url": f"{domain}/pages/cv/",
+                      "image": f"{domain}/images/avatar.webp",
+                      "jobTitle": "Co-fondateur, Président & Responsable Technique — Architecte Cloud & R&D Hardware/Software",
+                      "description": "Ingénierie systèmes, électronique, rétro-ingénierie matérielle/protocolaire, logiciel libre (Python, Rust, C, Linux) et production audiovisuelle.",
+                      "address": {
+                          "@type": "PostalAddress",
+                          "addressLocality": "Pau",
+                          "postalCode": "64000",
+                          "addressCountry": "FR",
+                      },
+                      "sameAs": [
+                          "https://aur.archlinux.org/account/rdoursenaud",
+                          "https://doc.ubuntu-fr.org/utilisateurs/raph",
+                          "https://github.com/rdoursenaud",
+                          "https://gitlab.com/rdoursenaud",
+                          "https://keybase.io/rdoursenaud",
+                          "https://linuxfr.org/users/rdoursenaud/",
+                          "https://mamot.fr/@rdoursenaud",
+                          "https://pypi.org/user/rdoursenaud/",
+                          "https://reddit.com/user/rdoursenaud",
+                          "https://soundcloud.com/rdoursenaud",
+                          "https://stackoverflow.com/users/105822/rdoursenaud",
+                          "https://twitter.com/rdoursenaud",
+                          "https://x.com/rdoursenaud",
+                          "https://www.linkedin.com/in/rdoursenaud",
+                          "https://www.openhub.net/accounts/215754",
+                          "https://www.rocketboards.org/foswiki/Main/RaphaelDoursenaud",
+                          "https://www.sysexdb.com/about/rdoursenaud",
+                          "https://www.youtube.com/@rdoursenaud",
+                      ],
+                      "worksFor": [
+                          {
+                              "@type": "Organization",
+                              "name": "GPC.solutions SAS",
+                              "legalName": "GPC.SOLUTIONS",
+                              "foundingDate": "2010-12-07",
+                              "taxID": "528995921",
+                              "vatID": "FR69528995921",
+                              "url": "https://gpcsolutions.fr",
+                              "sameAs": [
+                                  "https://annuaire-entreprises.data.gouv.fr/entreprise/gpc-solutions-gpc-solutions-528995921",
+                                  "https://github.com/gpcsolutions",
+                              ],
+                              "address": {
+                                  "@type": "PostalAddress",
+                                  "streetAddress": "16 avenue Léon Blum",
+                                  "addressLocality": "Pau",
+                                  "postalCode": "64000",
+                                  "addressCountry": "FR",
+                              },
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "EMA Tech.",
+                              "parentOrganization": {
+                                  "@id": "https://gpcsolutions.fr",
+                              },
+                              "url": "https://ematech.fr",
+                              "sameAs": [
+                                  "https://github.com/ematech",
+                              ],
+                              "address": {
+                                  "@type": "PostalAddress",
+                                  "streetAddress": "43 avenue de la Résistance",
+                                  "addressLocality": "Pau",
+                                  "postalCode": "64000",
+                                  "addressCountry": "FR",
+                              },
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "refuge.coop",
+                              "url": "https://refuge.coop",
+                          },
+                      ],
+                      "memberOf": [
+                          {
+                              "@type": "Organization",
+                              "name": "APRIL",
+                              "url": "https://april.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "Audio Engineering Society",
+                              "url": "https://aes.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "EFF",
+                              "url": "https://www.eff.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "FSF",
+                              "url": "https://www.fsf.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "FSFE",
+                              "url": "https://fsfe.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "Internet Society",
+                              "url": "https://www.internetsociety.org",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "La Quadrature du Net",
+                              "url": "https://www.laquadrature.net",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "MIDO",
+                              "url": "https://mido.readthedocs.io",
+                          },
+                          {
+                              "@type": "Organization",
+                              "name": "T.T.S.",
+                              "identifier": "W643003526",
+                              "taxID": "794303743",
+                              "foundingDate": "2008-11-25",
+                              "sameAs": [
+                                  "https://annuaire-entreprises.data.gouv.fr/entreprise/t-t-s-794303743",
+                              ],
+                          },
 
-            paris_tz = ZoneInfo("Europe/Paris")
+                      ],
+                      "hasCredential": [
+                          {
+                              "@type": "EducationalOccupationalCredential",
+                              "credentialCategory": "certification",
+                              "name": "Google Cloud Certified Professional Cloud Architect",
+                              "url": "https://www.credential.net/0189rifr",
+                          },
+                          {
+                              "@type": "EducationalOccupationalCredential",
+                              "credentialCategory": "certification",
+                              "name": "Hurricane Electric IPv6 Certification — Niveau Sage",
+                              "url": "https://ipv6.he.net/certification/scoresheet.php?pass_name=gpcsolutions",
+                          },
+                          {
+                              "@type": "EducationalOccupationalCredential",
+                              "credentialCategory": "degree",
+                              "name": "BTS Audiovisuel option Son",
+                          },
+                          {
+                              "@type": "EducationalOccupationalCredential",
+                              "credentialCategory": "degree",
+                              "name": "Baccalauréat STI Génie Électronique",
+                          },
+                      ],
+                      "knowsAbout": [
+                          "MIDI",
+                          "Protocols",
+                          "Linux",
+                          "Python",
+                          "Rust",
+                          "C",
+                          "Reverse Engineering",
+                          "Electronics",
+                          "Audio Engineering",
+                          "Google Cloud Platform",
+                          "IPv6",
+                          "Wireshark",
+                          "HiQnet",
+                          "Dolibarr",
+                          "MIDO",
+                      ],
+                      "knowsLanguage": ["fr", "en", "es", "ja"],
+                  }
 
-            for html_file in (build_dir / "blog").rglob("index.html"):
-                rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
-                if rel_url == "/blog/":
-                    continue
+                  def inject_ld(html_file: pathlib.Path, payload: dict) -> None:
+                      content = html_file.read_text(encoding="utf-8")
+                      ld_tag = f'<script type="application/ld+json">{json.dumps(payload, ensure_ascii=False)}</script>'
+                      content = content.replace("</head>", f"{ld_tag}\n</head>", 1)
+                      html_file.write_text(content, encoding="utf-8")
 
-                fm = md_meta.get(html_file.parent.name, {})
-                content = html_file.read_text(encoding="utf-8")
-                title_m = re.search(r"<title>(.*?)</title>", content, flags=re.DOTALL)
-                desc_m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', content)
-                date_m = re.search(r"/blog/(\d{4}-\d{2}-\d{2})-", rel_url)
+                  def inject_seo_meta(html_file: pathlib.Path, canonical_url: str, description: str | None = None) -> None:
+                      content = html_file.read_text(encoding="utf-8")
 
-                headline = (
-                    fm.get("title")
-                    or (html.unescape(title_m.group(1)).split(" - ")[0].strip() if title_m else "")
-                )
-                description = (
-                    fm.get("description")
-                    or fm.get("subtitle")
-                    or (html.unescape(desc_m.group(1)).strip() if desc_m else "")
-                )
-                pub_date = str(fm.get("date") or (date_m.group(1) if date_m else "")).strip()
-                all_keywords = list(dict.fromkeys((fm.get("keywords") or []) + (fm.get("tags") or [])))
+                      # 1. Canonical (remplace si existante, sinon injecte avant </head>)
+                      canonical_tag = f'<link rel="canonical" href="{html.escape(canonical_url, quote=True)}" />'
+                      if re.search(r'<link[^>]+rel="canonical"', content):
+                          content = re.sub(r'<link[^>]+rel="canonical"[^>]*>', canonical_tag, content, count=1)
+                      else:
+                          content = content.replace("</head>", f"{canonical_tag}\n</head>", 1)
 
-                main_m = re.search(r"<main\b[^>]*>(.*?)</main>", content, flags=re.DOTALL)
-                main_html = main_m.group(1) if main_m else content
-                img_m = re.search(r'<img[^>]+src="(/images/[^"]+|/_public/[^"]+)"', main_html)
+                      # 2. Meta description + og:description (si spécifique à la page)
+                      if description:
+                          escaped_desc = html.escape(description, quote=True)
+                          content = re.sub(
+                              r'<meta[^>]+name="description"[^>]*>',
+                              f'<meta name="description" content="{escaped_desc}" />',
+                              content,
+                              count=1,
+                          )
+                          content = re.sub(
+                              r'<meta[^>]+property="og:description"[^>]*>',
+                              f'<meta property="og:description" content="{escaped_desc}" />',
+                              content,
+                              count=1,
+                          )
 
-                article_schema = {
-                    "@context": "https://schema.org",
-                    "@type": "TechArticle",
-                    "headline": headline,
-                    "description": description,
-                    "url": f"{domain}{rel_url}",
-                    "mainEntityOfPage": f"{domain}{rel_url}",
-                    "author": author_ref,
-                    "publisher": author_ref,
-                    "isPartOf": {"@id": f"{domain}/#blog"},
-                }
-                if img_m:
-                    article_schema["image"] = f"{domain}{img_m.group(1)}"
-                if pub_date:
-                    try:
-                        dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
-                        article_schema["datePublished"] = dt.isoformat()
-                    except ValueError:
-                        pass
-                if fm.get("subject"):
-                    article_schema["articleSection"] = fm["subject"]
-                if all_keywords:
-                    article_schema["keywords"] = all_keywords
+                      html_file.write_text(content, encoding="utf-8")
 
-                inject_ld(html_file, article_schema)
+                  # 1. WebSite + Blog sur la racine
+                  home_target = build_dir / "index.html"
+                  if home_target.exists():
+                      inject_ld(
+                          home_target,
+                          {
+                              "@context": "https://schema.org",
+                              "@graph": [
+                                  {
+                                      "@type": "WebSite",
+                                      "@id": f"{domain}/#website",
+                                      "url": f"{domain}/",
+                                      "name": "Expériences ◆ Experiments",
+                                      "description": "Raphaël Doursenaud's Web Space",
+                                      "inLanguage": ["fr", "en"],
+                                      "publisher": {"@id": author_id},
+                                  },
+                                  {
+                                      "@type": "Blog",
+                                      "@id": f"{domain}/#blog",
+                                      "url": f"{domain}/",
+                                      "name": "Expériences ◆ Experiments",
+                                      "isPartOf": {"@id": f"{domain}/#website"},
+                                      "author": {"@id": author_id},
+                                      "publisher": {"@id": author_id},
+                                  },
+                              ],
+                          },
+                      )
 
-                # Ne remplace que si la description est différente de la valeur générique du projet
-                page_desc = description if description and description != "Raphaël Doursenaud's Web Space" else None
-                inject_seo_meta(html_file, f"{domain}{rel_url}", page_desc)
-            EOF
+                      inject_seo_meta(home_target, f"{domain}/")
 
-      - name: Append static pages to sitemap
-        run: |
-          sed -i -E 's|</urlset>|  <url><loc>https://raphael.doursenaud.fr/pages/about/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/contact/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/cv/</loc></url>\n</urlset>|' \
-            ./_build/html/sitemap.xml
+                  # 2. ProfilePage + Person uniquement sur la page CV
+                  cv_target = build_dir / "pages/cv/index.html"
+                  if cv_target.exists():
+                      inject_ld(
+                          cv_target,
+                          {
+                              "@context": "https://schema.org",
+                              "@type": "ProfilePage",
+                              "url": f"{domain}/pages/cv/",
+                              "mainEntity": person_schema,
+                          },
+                      )
 
-      - name: Check sitemap
-        run: |
-          head -20 ./_build/html/sitemap.xml
-          grep -c "localhost" ./_build/html/sitemap.xml || echo "OK: aucun localhost restant"
+                  for page in ("cv", "about", "contact"):
+                      target = build_dir / f"pages/{page}/index.html"
+                      if target.exists():
+                          inject_seo_meta(target, f"{domain}/pages/{page}/")
 
-      # Theme bug workaround
-      - name: Add hosting configuration files
-        run: cp {.htaccess,.infomaniak-maintenance.html,.user.ini} _build/html
+                  # 3. TechArticle sur chaque billet de blog (relié via @id)
+                  # Indexer les frontmatters YAML des billets source (blog/**/*.md)
+                  md_meta = {}
+                  for md_file in pathlib.Path("./blog").rglob("*.md"):
+                      raw = md_file.read_text(encoding="utf-8")
+                      if raw.startswith("---\n"):
+                          parts = raw.split("\n---\n", 1)
+                          if len(parts) == 2:
+                              md_meta[md_file.stem] = yaml.safe_load(parts[0][4:]) or {}
 
-      - name: Deploy via Rsync
-        uses: burnett01/rsync-deployments@9.0.1
-        with:
-          switches: -azvrc --delete
-          path: _build/html/
-          remote_path: sites/raphael.doursenaud.fr/
-          remote_host: ox8ba0.ftp.infomaniak.com
-          remote_user: ox8ba0_deploy-gh
-          remote_key: ${{ secrets.INFOMANIAK_SSH_KEY }}
+                  author_ref = {
+                      "@type": "Person",
+                      "@id": author_id,
+                      "name": "Raphaël Doursenaud",
+                      "url": f"{domain}/pages/cv/",
+                  }
 
-      - name: Wait for key to be reachable
-        run: |
-          URL="https://raphael.doursenaud.fr/$KEY.txt"
-          for i in 1 2 3 4 5; do
-            body=$(curl -fsS "$URL" 2>/dev/null || true)
-            [ "$body" = "$KEY" ] && { echo "key OK"; exit 0; }
-            echo "attempt $i: got '$body'"; sleep 5
-          done
-          echo "key not reachable/served correctly"; exit 1
+                  paris_tz = ZoneInfo("Europe/Paris")
 
-      - name: Submit URLs to Bing IndexNow
-        run: |
-          jq -R -s \
-            --arg host "raphael.doursenaud.fr" \
-            --arg key "$KEY" \
-            --arg kl "https://raphael.doursenaud.fr/$KEY.txt" \
-            '{host:$host, key:$key, keyLocation:$kl, urlList:(split("\n")|map(select(length>0)))}' \
-            <(grep -oP '(?<=<loc>)[^<]+' ./_build/html/sitemap.xml) \
-          | curl -sS -w "IndexNow HTTP %{http_code}\n" \
-              -X POST "https://api.indexnow.org/indexnow" \
-              -H "Content-Type: application/json; charset=utf-8" \
-              --data-binary @-
+                  for html_file in (build_dir / "blog").rglob("index.html"):
+                      rel_url = "/" + str(html_file.parent.relative_to(build_dir)).replace("\\", "/") + "/"
+                      if rel_url == "/blog/":
+                          continue
+
+                      fm = md_meta.get(html_file.parent.name, {})
+                      content = html_file.read_text(encoding="utf-8")
+                      title_m = re.search(r"<title>(.*?)</title>", content, flags=re.DOTALL)
+                      desc_m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"', content)
+                      date_m = re.search(r"/blog/(\d{4}-\d{2}-\d{2})-", rel_url)
+
+                      headline = (
+                          fm.get("title")
+                          or (html.unescape(title_m.group(1)).split(" - ")[0].strip() if title_m else "")
+                      )
+                      description = (
+                          fm.get("description")
+                          or fm.get("subtitle")
+                          or (html.unescape(desc_m.group(1)).strip() if desc_m else "")
+                      )
+                      pub_date = str(fm.get("date") or (date_m.group(1) if date_m else "")).strip()
+                      all_keywords = list(dict.fromkeys((fm.get("keywords") or []) + (fm.get("tags") or [])))
+
+                      main_m = re.search(r"<main\b[^>]*>(.*?)</main>", content, flags=re.DOTALL)
+                      main_html = main_m.group(1) if main_m else content
+                      img_m = re.search(r'<img[^>]+src="(/images/[^"]+|/_public/[^"]+)"', main_html)
+
+                      article_schema = {
+                          "@context": "https://schema.org",
+                          "@type": "TechArticle",
+                          "headline": headline,
+                          "description": description,
+                          "url": f"{domain}{rel_url}",
+                          "mainEntityOfPage": f"{domain}{rel_url}",
+                          "author": author_ref,
+                          "publisher": author_ref,
+                          "isPartOf": {"@id": f"{domain}/#blog"},
+                      }
+                      if img_m:
+                          article_schema["image"] = f"{domain}{img_m.group(1)}"
+                      if pub_date:
+                          try:
+                              dt = datetime.fromisoformat(pub_date).replace(tzinfo=paris_tz)
+                              article_schema["datePublished"] = dt.isoformat()
+                          except ValueError:
+                              pass
+                      if fm.get("subject"):
+                          article_schema["articleSection"] = fm["subject"]
+                      if all_keywords:
+                          article_schema["keywords"] = all_keywords
+
+                      inject_ld(html_file, article_schema)
+
+                      # Ne remplace que si la description est différente de la valeur générique du projet
+                      page_desc = description if description and description != "Raphaël Doursenaud's Web Space" else None
+                      inject_seo_meta(html_file, f"{domain}{rel_url}", page_desc)
+                  EOF
+
+            - name: Append static pages to sitemap
+              run: |
+                  sed -i -E 's|</urlset>|  <url><loc>https://raphael.doursenaud.fr/pages/about/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/contact/</loc></url>\n  <url><loc>https://raphael.doursenaud.fr/pages/cv/</loc></url>\n</urlset>|' \
+                    ./_build/html/sitemap.xml
+
+            - name: Check sitemap
+              run: |
+                  head -20 ./_build/html/sitemap.xml
+                  grep -c "localhost" ./_build/html/sitemap.xml || echo "OK: aucun localhost restant"
+
+            # Theme bug workaround
+            - name: Add hosting configuration files
+              run: cp {.htaccess,.infomaniak-maintenance.html,.user.ini} _build/html
+
+            - name: Deploy via Rsync
+              uses: burnett01/rsync-deployments@9.0.1
+              with:
+                  switches: -azvrc --delete
+                  path: _build/html/
+                  remote_path: sites/raphael.doursenaud.fr/
+                  remote_host: ox8ba0.ftp.infomaniak.com
+                  remote_user: ox8ba0_deploy-gh
+                  remote_key: ${{ secrets.INFOMANIAK_SSH_KEY }}
+
+            - name: Wait for key to be reachable
+              run: |
+                  URL="https://raphael.doursenaud.fr/$KEY.txt"
+                  for i in 1 2 3 4 5; do
+                    body=$(curl -fsS "$URL" 2>/dev/null || true)
+                    [ "$body" = "$KEY" ] && { echo "key OK"; exit 0; }
+                    echo "attempt $i: got '$body'"; sleep 5
+                  done
+                  echo "key not reachable/served correctly"; exit 1
+
+            - name: Submit URLs to Bing IndexNow
+              run: |
+                  jq -R -s \
+                    --arg host "raphael.doursenaud.fr" \
+                    --arg key "$KEY" \
+                    --arg kl "https://raphael.doursenaud.fr/$KEY.txt" \
+                    '{host:$host, key:$key, keyLocation:$kl, urlList:(split("\n")|map(select(length>0)))}' \
+                    <(grep -oP '(?<=<loc>)[^<]+' ./_build/html/sitemap.xml) \
+                  | curl -sS -w "IndexNow HTTP %{http_code}\n" \
+                      -X POST "https://api.indexnow.org/indexnow" \
+                      -H "Content-Type: application/json; charset=utf-8" \
+                      --data-binary @-

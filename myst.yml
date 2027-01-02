@@ -2,207 +2,207 @@
 version: 1
 
 project:
-  title: Expériences ◆ Experiments
-  #subtitle:
-  #short_title:
-  description: Raphaël Doursenaud's Web Space
-  #exports:
-  #downloads:
-  #label:
-  tags:
-    - Hardware
-    - Software
-    - Reverse Engineering
-    - Audio
-    - Electronics
-    - Linux
-  #thumbnail:
-  #banner:
-  parts:
-    #banner: parts/banner.md
-    primary_sidebar_footer: parts/primary-sidebar-footer.md
-    footer: parts/footer.md
-  #bibliography:
-  date: 2026-09-16
-  #keywords:
-  authors:
-    - name: Raphaël Doursenaud
-      id: rdoursenaud
-      #orcid:
-      #corresponding:
-      email: raphael+blog@doursenaud.fr
-      #roles:
-      affiliations:
-        - id: ematech
-          name: EMA Tech.
-          #institution:
-          #doi:
-          #ror:
-          #isni:
-          #ringgold:
-          email: contact@ematech.fr
-          #address:
-          city: Pau
-          #state:
-          postal_code: "64000"
-          country: France
-          url: https://ematech.fr
-          github: EMATech
-          #phone:
-          #fax:
-          #collaboration:
-        - id: gpc
-          name: GPC.solutions SAS
-          email: contact@gpcsolutions.fr
-          url: https://gpcsolutions.fr
-          github: GPCsolutions
-          address: 16 avenue Léon Blum
-          postal_code: "64000"
-          city: Pau
-          country: France
-        - id: refuge
-          name: refuge.coop
-          url: https://refuge.coop
-          github: refuge-coop
-          postal_code: "64000"
-          city: Pau
-          country: France
+    title: Expériences ◆ Experiments
+    #subtitle:
+    #short_title:
+    description: Raphaël Doursenaud's Web Space
+    #exports:
+    #downloads:
+    #label:
+    tags:
+        - Hardware
+        - Software
+        - Reverse Engineering
+        - Audio
+        - Electronics
+        - Linux
+    #thumbnail:
+    #banner:
+    parts:
+        #banner: parts/banner.md
+        primary_sidebar_footer: parts/primary-sidebar-footer.md
+        footer: parts/footer.md
+    #bibliography:
+    date: 2026-09-16
+    #keywords:
+    authors:
+        - name: Raphaël Doursenaud
+          id: rdoursenaud
+          #orcid:
+          #corresponding:
+          email: raphael+blog@doursenaud.fr
+          #roles:
+          affiliations:
+              - id: ematech
+                name: EMA Tech.
+                #institution:
+                #doi:
+                #ror:
+                #isni:
+                #ringgold:
+                email: contact@ematech.fr
+                #address:
+                city: Pau
+                #state:
+                postal_code: "64000"
+                country: France
+                url: https://ematech.fr
+                github: EMATech
+                #phone:
+                #fax:
+                #collaboration:
+              - id: gpc
+                name: GPC.solutions SAS
+                email: contact@gpcsolutions.fr
+                url: https://gpcsolutions.fr
+                github: GPCsolutions
+                address: 16 avenue Léon Blum
+                postal_code: "64000"
+                city: Pau
+                country: France
+              - id: refuge
+                name: refuge.coop
+                url: https://refuge.coop
+                github: refuge-coop
+                postal_code: "64000"
+                city: Pau
+                country: France
 
-      #equal_contributor:
-      #deceased:
-      note: This blog's author
-      phone: "+33668482010"
-      #fax:
-      url: https://raphael.doursenaud.fr
-      #bluesky:
-      mastodon: "@rdoursenaud@mamot.fr"
-      #threads:
-      linkedin: https://www.linkedin.com/in/rdoursenaud
-      #twitter:
-      #x:
-      #facebook:
-      #discord:
-      youtube: https://www.youtube.com/@rdoursenaud
-      #discourse:
-      #slack:
-      github: rdoursenaud
-# TODO: report missing
-#      gitlab: https://gitlab.com/rdoursenaud
-  #reviewers:
-  #editors:
-  #affiliations:
-  #doi:
-  #arxiv:
-  #pmid:
-  #pmcid:
-  #open_access:
-  license:
-    code: GPL-3.0-or-later
-    content: CC-BY-SA-4.0
-  copyright: Raphaël Doursenaud
-  funding: This work was self funded
-  github: https://github.com/rdoursenaud/experiences
-  edit_url: null
-  #source_url:
-  #binder:
-  #subject:
-  #venue:
-  #volume:
-  #issue:
-  #first_page:
-  #last_page:
-  #math:
-  #numbering:
-  #options:
-  id: 182c2960-ccae-4050-bdb7-0a0d1164d5e0
-  #references:
-  #requirements:
-  #resources:
-  #social:
-  #jupyter:
-  #thebe:
-  #kernelspec:
-  #execute:
-  static_files:
-    # Folders
-    #   RFC 8615
-    #   See: https://tools.ietf.org/html/rfc8615
-    - .well-known
-    - files
-    - images
-    #   ODRL JSON-LD TDMRep Policy
-    #   See: https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/
-    - policies
-    # Files
-    ### Theme bug workaround. Fixing these files deployment in CI!
-    #   See: .github/workflows/deploy.yml
-    #- .htaccess
-    #- .infomaniak-maintenance.html
-    #- .user.ini
-    ###
-    # Bing IndexNow API Key
-    - cae9ecd4b99e47a483db5fce7e5cd04a.txt
-    # TODO:
-    #- humans.txt
-    - keybase.txt
-  exclude:
-   - blog/_draft/YYYY-MM-DD-template.md
-   - blog/_private/**/*
-  toc:
-    # TODO: landing page
-    - file: index.md
-    - file: pages/cv.md
-      hidden: true
-    # TODO: english version
-    # - file: pages/resume.md
-    - file: blog/index.md
-      hidden: true
-    - pattern: blog/_draft/*.md
-      sort: descending
-      hidden: true
-    - pattern: blog/**/*.md
-      sort: descending
-    - file: glossaire.md
-      hidden: true
-    # TODO: english version
-    #- file: glossary.md
-    #  hidden: true
-    - file: pages/contact.md
-      hidden: true
-    - file: pages/about.md
-      hidden: true
+          #equal_contributor:
+          #deceased:
+          note: This blog's author
+          phone: "+33668482010"
+          #fax:
+          url: https://raphael.doursenaud.fr
+          #bluesky:
+          mastodon: "@rdoursenaud@mamot.fr"
+          #threads:
+          linkedin: https://www.linkedin.com/in/rdoursenaud
+          #twitter:
+          #x:
+          #facebook:
+          #discord:
+          youtube: https://www.youtube.com/@rdoursenaud
+          #discourse:
+          #slack:
+          github: rdoursenaud
+    # TODO: report missing
+    #      gitlab: https://gitlab.com/rdoursenaud
+    #reviewers:
+    #editors:
+    #affiliations:
+    #doi:
+    #arxiv:
+    #pmid:
+    #pmcid:
+    #open_access:
+    license:
+        code: GPL-3.0-or-later
+        content: CC-BY-SA-4.0
+    copyright: Raphaël Doursenaud
+    funding: This work was self funded
+    github: https://github.com/rdoursenaud/experiences
+    edit_url: null
+    #source_url:
+    #binder:
+    #subject:
+    #venue:
+    #volume:
+    #issue:
+    #first_page:
+    #last_page:
+    #math:
+    #numbering:
+    #options:
+    id: 182c2960-ccae-4050-bdb7-0a0d1164d5e0
+    #references:
+    #requirements:
+    #resources:
+    #social:
+    #jupyter:
+    #thebe:
+    #kernelspec:
+    #execute:
+    static_files:
+        # Folders
+        #   RFC 8615
+        #   See: https://tools.ietf.org/html/rfc8615
+        - .well-known
+        - files
+        - images
+        #   ODRL JSON-LD TDMRep Policy
+        #   See: https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/
+        - policies
+        # Files
+        ### Theme bug workaround. Fixing these files deployment in CI!
+        #   See: .github/workflows/deploy.yml
+        #- .htaccess
+        #- .infomaniak-maintenance.html
+        #- .user.ini
+        ###
+        # Bing IndexNow API Key
+        - cae9ecd4b99e47a483db5fce7e5cd04a.txt
+        # TODO:
+        #- humans.txt
+        - keybase.txt
+    exclude:
+        - blog/_draft/YYYY-MM-DD-template.md
+        - blog/_private/**/*
+    toc:
+        # TODO: landing page
+        - file: index.md
+        - file: pages/cv.md
+          hidden: true
+        # TODO: english version
+        # - file: pages/resume.md
+        - file: blog/index.md
+          hidden: true
+        - pattern: blog/_draft/*.md
+          sort: descending
+          hidden: true
+        - pattern: blog/**/*.md
+          sort: descending
+        - file: glossaire.md
+          hidden: true
+        # TODO: english version
+        #- file: glossary.md
+        #  hidden: true
+        - file: pages/contact.md
+          hidden: true
+        - file: pages/about.md
+          hidden: true
 
 extend:
-  - abbreviations.yml
+    - abbreviations.yml
 
 # https://mystmd.org/guide/website-templates
 site:
-  nav:
-    - title: CV • Resume
-      url: /pages/cv
-    - title: Contact
-      url: /pages/contact
-    - title: À propos • About
-      url: /pages/about
-  template: book-theme
-  options:
-    #hide_toc:
-    #hide_footer:
-    #hide_outline:
-    #hide_title_block:
-    #hide_authors:
-    #hide_search:
-    #outline_maxdepth:
-    #twitter:
-    favicon: images/favicon.png
-    logo: images/favicon.svg
-    #logo_dark:
-    #logo_text:
-    #logo_url:
-    logo_alt: Raphaël Doursenaud's Web Space
-    #analytics_google:
-    #analytics_plausible:
-    #numbered_references:
-    folders: true
-    internal_domains: raphael.doursenaud.fr
-    #style:
+    nav:
+        - title: CV • Resume
+          url: /pages/cv
+        - title: Contact
+          url: /pages/contact
+        - title: À propos • About
+          url: /pages/about
+    template: book-theme
+    options:
+        #hide_toc:
+        #hide_footer:
+        #hide_outline:
+        #hide_title_block:
+        #hide_authors:
+        #hide_search:
+        #outline_maxdepth:
+        #twitter:
+        favicon: images/favicon.png
+        logo: images/favicon.svg
+        #logo_dark:
+        #logo_text:
+        #logo_url:
+        logo_alt: Raphaël Doursenaud's Web Space
+        #analytics_google:
+        #analytics_plausible:
+        #numbered_references:
+        folders: true
+        internal_domains: raphael.doursenaud.fr
+        #style:

@@ -2,8 +2,8 @@
 title: Glossaire Technique
 subject: Glossaire
 abbreviations:
-  README: null # Prevents AD replacement
-  SDIG: null  # Prevents SDI replacement
+    README: null # Prevents AD replacement
+    SDIG: null # Prevents SDI replacement
 ---
 
 # Glossaire Technique
@@ -11,6 +11,7 @@ abbreviations:
 Ce glossaire regroupe les définitions des sigles, {term}`protocoles <Protocole>` et concepts techniques utilisés dans mes projets de R&D, d’audiovisuel et d’infrastructure.
 
 ## Électronique
+
 :::{glossary}
 1-Wire
 : Un bus conçu par Dallas Semiconductor qui permet de connecter des composants avec seulement deux fils.  
@@ -22,7 +23,7 @@ Adafruit Matrix Portal M4
 [Boutique](https://www.adafruit.com/product/4745)
 
 CircuitPython
-: Un langage de programmation s’appuyant sur {term}`MicroPython`, conçu pour faciliter l’apprentissage de la programmation et l’expérimentation sur des cartes à faible coût équipées de microcontrôleurs. 
+: Un langage de programmation s’appuyant sur {term}`MicroPython`, conçu pour faciliter l’apprentissage de la programmation et l’expérimentation sur des cartes à faible coût équipées de microcontrôleurs.
 [Site officiel](https://circuitpython.org)
 
 Embarqué
@@ -84,8 +85,8 @@ bolt
 [Blog de Christian Kellner](https://christian.kellner.me)
 
 C
-: Un langage de programmation impératif, généraliste et de bas niveau. Inventé au début des années 1970 par Dennis Ritchie pour réécrire Unix, il est encore largement utilisé aujourd’hui. Sa syntaxe et ses fondements, formalisés par le célèbre livre **K&R** (*The C Programming Language*), offrent au développeur une marge de contrôle importante sur la machine.  
-[Source](https://fr.wikipedia.org/wiki/C_(langage))
+: Un langage de programmation impératif, généraliste et de bas niveau. Inventé au début des années 1970 par Dennis Ritchie pour réécrire Unix, il est encore largement utilisé aujourd’hui. Sa syntaxe et ses fondements, formalisés par le célèbre livre **K&R** (_The C Programming Language_), offrent au développeur une marge de contrôle importante sur la machine.  
+[Source](<https://fr.wikipedia.org/wiki/C_(langage)>)
 
 COSMIC
 : Un environnement de bureau et compositeur Wayland {term}`Libre <Logiciel Libre>` pour Linux. Initialement une version modifiée de GNOME conçue pour Pop!_OS, il a ensuite été entièrement réécrit comme environnement de bureau autonome en utilisant le langage Rust et le toolkit Iced. Il prend en charge l’empilement et le pavage des fenêtres, et chaque fenêtre peut fonctionner comme un onglet.  
@@ -98,19 +99,19 @@ Un compilateur static optimisant pour le language de programmation {term}`Python
 [Site officiel](https://cython.org)
 
 cython-hidapi
-: Une interface de liaison écrite en (*wrapper*) {term}`Python` utilisant {term}`Cython` pour accéder à la {term}`bibliothèque` {term}`hidapi`. Initialement développée par Trezor, un acteur majeur des portefeuilles matériels pour crytomonnaies, cet outil a été conçu pour garantir des communications matérielles sécurisées et fiables. Il permet aux développeurs {term}`Python` d’interagir directement avec les périphériques HID (claviers, souris, contrôleurs ou clés de sécurité) sans écrire de code {term}`C` ou de pilotes {term}`noyau <Kernel>`, tout en bénéficiant des performances et de la sécurité éprouvées dans l’industrie de la cryptographie.  
+: Une interface de liaison écrite en (_wrapper_) {term}`Python` utilisant {term}`Cython` pour accéder à la {term}`bibliothèque` {term}`hidapi`. Initialement développée par Trezor, un acteur majeur des portefeuilles matériels pour crytomonnaies, cet outil a été conçu pour garantir des communications matérielles sécurisées et fiables. Il permet aux développeurs {term}`Python` d’interagir directement avec les périphériques HID (claviers, souris, contrôleurs ou clés de sécurité) sans écrire de code {term}`C` ou de pilotes {term}`noyau <Kernel>`, tout en bénéficiant des performances et de la sécurité éprouvées dans l’industrie de la cryptographie.  
 [Code Source](https://github.com/trezor/cython-hidapi)
 
 Dear ImGui
 : Une interface graphique pour C++ exempte de superflu (bloat-free) et avec un minimum de dépendances. Basée sur le principe du mode immédiat (redessin complet de l’interface à chaque image), elle est particulièrement adaptée aux outils de développement, au débogage et aux applications temps réel.  
 [Site officiel](https://www.dearimgui.com)  
 [Code Source](https://github.com/ocornut/imgui)  
-[Principe](https://en.wikipedia.org/wiki/Immediate_mode_(computer_graphics))
+[Principe](<https://en.wikipedia.org/wiki/Immediate_mode_(computer_graphics)>)
 
 Dear PyGui
-: Une boîte à outils d’interface graphique rapide et puissante pour Python, avec un minimum de dépendances. Elle agit comme une interface de liaison (*wrapper*) performante autour de la {term}`bibliothèque` {term}`Dear ImGui`, offrant les avantages du mode immédiat dans l’écosystème Python.  
+: Une boîte à outils d’interface graphique rapide et puissante pour Python, avec un minimum de dépendances. Elle agit comme une interface de liaison (_wrapper_) performante autour de la {term}`bibliothèque` {term}`Dear ImGui`, offrant les avantages du mode immédiat dans l’écosystème Python.  
 [Code Source](https://github.com/hoffstadt/DearPyGui)  
-[Principe](https://en.wikipedia.org/wiki/Immediate_mode_(computer_graphics))
+[Principe](<https://en.wikipedia.org/wiki/Immediate_mode_(computer_graphics)>)
 
 Debian
 : Une distribution Linux, composée presque exclusivement de {term}`Logiciels Libres <Logiciel Libre>`.  
@@ -118,18 +119,18 @@ Debian
 [Site officiel](https://www.debian.org)
 
 Dissector
-: Un dissecteur est un greffon (*plugin*) ou une routine interne de {term}`Wireshark` qui analyse (*parse*) un {term}`protocole` réseau spécifique, séparant les octets de paquets bruts en une structure d’arbre hiérarchique, lisible par l’humain, au sein de l’interface graphique.
+: Un dissecteur est un greffon (_plugin_) ou une routine interne de {term}`Wireshark` qui analyse (_parse_) un {term}`protocole` réseau spécifique, séparant les octets de paquets bruts en une structure d’arbre hiérarchique, lisible par l’humain, au sein de l’interface graphique.
 [Documentation](https://www.wireshark.org/docs/wsdg_html_chunked/ChDissectAdd.html)
-(*L’auteur de ces pages a [contribué](https://github.com/wireshark/wireshark/commits?author=rdoursenaud) le dissecteur {term}`HiQnet` officiellement intégré depuis 2014. C’est aussi à cette occasion qu’il a introduit son premier bug de sécurité et obtenu sa première CVE ; Oups.*)
+(_L’auteur de ces pages a [contribué](https://github.com/wireshark/wireshark/commits?author=rdoursenaud) le dissecteur {term}`HiQnet` officiellement intégré depuis 2014. C’est aussi à cette occasion qu’il a introduit son premier bug de sécurité et obtenu sa première CVE ; Oups._)
 
 Django
 : Un framework web {term}`open source` en {term}`Python`. Il a pour but de rendre le développement d’applications web simple et basé sur la réutilisation de code. Développé en 2003 pour le journal local de Lawrence, Django a été publié sous licence BSD à partir de juillet 2005.  
-[Source](https://fr.wikipedia.org/wiki/Django_(framework))  
+[Source](<https://fr.wikipedia.org/wiki/Django_(framework)>)  
 [Site officiel](https://www.djangoproject.com/)
 
 Docker
 : Une {term}`bibliothèque` et une plateforme logicielle permettant de faire tourner certaines applications dans des conteneurs.  
-[Source](https://fr.wikipedia.org/wiki/Docker_(logiciel))
+[Source](<https://fr.wikipedia.org/wiki/Docker_(logiciel)>)
 
 Dolibarr
 : Dolibarr ERP/CRM est un progiciel de gestion intégré et gestion de la relation client {term}`open source` pour les entreprises de toutes tailles, de la PME au grand groupe mais aussi pour les indépendants, auto-entrepreneurs ou les associations.  
@@ -137,7 +138,7 @@ Il est développé en PHP.
 [Source](https://fr.wikipedia.org/wiki/Dolibarr)  
 [Site officiel](https://www.dolibarr.org)  
 [Code source](https://github.com/dolibarr)  
-*(L’auteur de ces pages est [utilisateur](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-user&max=20&result=normal&sort=date) depuis 2007 et [a](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-bugtrack&max=20&result=normal&sort=date) [été](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-dev&max=20&result=normal&sort=date) [un](https://github.com/Dolibarr/dolibarr/issues?q=is%3Aissue%20state%3Aclosed%20rdoursenaud) [important](https://github.com/Dolibarr/dolibarr/pulls?q=is%3Apr+state%3Aclosed+rdoursenaud) [contributeur](https://github.com/Dolibarr/dolibarr/commits?author=rdoursenaud) du 5 juin 2012 à 2018, release manager à partir de 2014 et membre de l’association. Notre société [GPC.solutions](https://gpcsolutions.fr) a été Dolibarr Preferred Partner à partir de juin 2013 et organisatrice d’un DevCamp à Pau en 2015.)*
+_(L’auteur de ces pages est [utilisateur](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-user&max=20&result=normal&sort=date) depuis 2007 et [a](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-bugtrack&max=20&result=normal&sort=date) [été](https://lists.nongnu.org/archive/cgi-bin/namazu.cgi?query=rdoursenaud&submit=Search%21&idxname=dolibarr-dev&max=20&result=normal&sort=date) [un](https://github.com/Dolibarr/dolibarr/issues?q=is%3Aissue%20state%3Aclosed%20rdoursenaud) [important](https://github.com/Dolibarr/dolibarr/pulls?q=is%3Apr+state%3Aclosed+rdoursenaud) [contributeur](https://github.com/Dolibarr/dolibarr/commits?author=rdoursenaud) du 5 juin 2012 à 2018, release manager à partir de 2014 et membre de l’association. Notre société [GPC.solutions](https://gpcsolutions.fr) a été Dolibarr Preferred Partner à partir de juin 2013 et organisatrice d’un DevCamp à Pau en 2015.)_
 
 Doxygen
 : Un générateur de documentation sous licence {term}`Libre <Logiciel Libre>` capable de produire une documentation logicielle à partir du code source d’un programme. Pour cela, il tient compte de la syntaxe du langage dans lequel est écrit le code source, ainsi que des commentaires s’ils sont écrits dans un format particulier.  
@@ -156,7 +157,7 @@ L’interface 1394 est comparable à l’USB, bien que l’USB a été développ
 
 Flask
 : Un micro framework {term}`open-source <open source>` de développement web en {term}`Python`. Il est classé comme microframework car il est très léger. Flask a pour objectif de garder un noyau simple mais extensible. Il n’intègre pas de système d’authentification, pas de couche d’abstraction de base de données, ni d’outil de validation de formulaires. Cependant, de nombreuses extensions permettent d’ajouter facilement des fonctionnalités. Il est distribué sous licence BSD.  
-[Source](https://fr.wikipedia.org/wiki/Flask_(framework))  
+[Source](<https://fr.wikipedia.org/wiki/Flask_(framework)>)  
 [Site officiel](https://flask.palletsprojects.com)
 
 G Suite
@@ -220,7 +221,7 @@ Selon Google, plus de 5 millions d’entreprises dans le monde utilisent Google 
 
 GTK+
 : Un ensemble de {term}`bibliothèques <Bibliothèque>` logicielles, c’est-à-dire un ensemble de fonctions permettant de réaliser des interfaces graphiques. Cette {term}`bibliothèque` a été développée originellement pour les besoins du logiciel de traitement d’images GIMP. GTK est maintenant utilisé dans de nombreux projets, dont les environnements de bureau GNOME, Xfce, Lxde et ROX.  
-[Source](https://fr.wikipedia.org/wiki/GTK_(bo%C3%AEte_%C3%A0_outils))  
+[Source](<https://fr.wikipedia.org/wiki/GTK_(bo%C3%AEte_%C3%A0_outils)>)  
 [Site officiel](https://www.gtk.org)
 
 hidapi
@@ -237,7 +238,7 @@ InboxSDK
 
 Introspection
 : La capacité d'un programme à examiner son propre état.  
-[Source](https://fr.wikipedia.org/wiki/R%C3%A9flexion_(informatique))
+[Source](<https://fr.wikipedia.org/wiki/R%C3%A9flexion_(informatique)>)
 
 iOS
 : Un système d’exploitation mobile créé et développé par la société américaine Apple exclusivement pour ses produits. Il gère de nombreux appareils tels que l’iPhone, l’iPod touch et fonctionnait sur les iPad jusqu’en 2019. Il s’agit du deuxième système d’exploitation mobile le plus installé au monde, après {term}`Android`. Basé sur le noyau XNU comme Darwin ou macOS, il constitue la base de trois autres systèmes d’exploitation : iPadOS, tvOS, watchOS. Il s’agit d’un logiciel propriétaire, bien que certaines parties soient en {term}`open source` sous la licence Apple Public Source License et d’autres licences.  
@@ -293,7 +294,7 @@ Mido
 [Documentation](https://mido.readthedocs.io)  
 [Distribution](https://pypi.org/project/mido/)  
 [Code source](https://github.com/mido)  
-*(L’auteur de ces pages est co-mainteneur du projet depuis 2023 aux côtés de [Radovan Bast](https://github.com/bast) et de son créateur, [Ole Martin Bjørndalen](https://github.com/olemb).)*
+_(L’auteur de ces pages est co-mainteneur du projet depuis 2023 aux côtés de [Radovan Bast](https://github.com/bast) et de son créateur, [Ole Martin Bjørndalen](https://github.com/olemb).)_
 
 MySQL
 : Un système de gestion de bases de données relationnelles (SGBDR). Il est distribué sous une double licence GPL et propriétaire. Il fait partie des logiciels de gestion de base de données les plus utilisés au monde, autant par le grand public que par des professionnels, en concurrence avec Oracle, {term}`PostgreSQL` et Microsoft SQL Server.  
@@ -335,7 +336,7 @@ PyGObject
 
 PyInstaller
 : Un outil qui empaquette une application {term}`Python` et toutes ses dépendances en un seul paquet exécutable. L’utilisateur peut lancer l’application sans avoir besoin d’installer un interpréteur {term}`Python` ni aucun module externe. PyInstaller prend en charge {term}`Python` 3.8 et versions ultérieures, et empaquette correctement de nombreuses {term}`bibliothèques <Bibliothèque>` majeures telles que NumPy, Matplotlib, PyQt, wxPython, etc. Il est testé et fonctionnel sur {term}`Windows <Microsoft Windows>`, {term}`macOS <Apple macOS>` et {term}`Linux`.  
-[Site officiel](https://pyinstaller.org)  
+[Site officiel](https://pyinstaller.org)
 
 PySide
 : Un binding qui permet de lier le langage {term}`Python` avec la {term}`bibliothèque` {term}`Qt`, disponible à l’origine en C++. Il constitue une alternative aux interfaces Tkinter.  
@@ -346,7 +347,7 @@ PySide est un projet lancé et soutenu jusque fin 2011 par Nokia.
 
 Python
 : Un langage de programmation interprété, multiparadigme et multiplateformes. Il favorise la programmation impérative structurée, fonctionnelle et orientée objet. Il est doté d’un typage dynamique fort, d’une gestion automatique de la mémoire par ramasse-miettes et d’un système de gestion d’exceptions.  
-[Source](https://fr.wikipedia.org/wiki/Python_(langage))  
+[Source](<https://fr.wikipedia.org/wiki/Python_(langage)>)  
 [Site officiel](https://www.python.org)
 
 QEMU
@@ -366,14 +367,14 @@ Rétro-ingénierie
 
 Rust
 : Un langage de programmation compilé multi-paradigme qui met l’accent sur la performance, la sûreté des types et la concurrence. Il garantit la sûreté des accès en mémoire, ce qui signifie que toutes les références pointent vers une mémoire valide, sans nécessiter l’utilisation de techniques de gestion de la mémoire automatisée telles que le ramasse-miettes.  
-[Source](https://fr.wikipedia.org/wiki/Rust_(langage))
+[Source](<https://fr.wikipedia.org/wiki/Rust_(langage)>)
 
 Security by Design
 : Philosophie de conception de systèmes où la sécurité n’est pas une couche ajoutée a posteriori, mais une contrainte fondamentale intégrée dès l’architecture initiale (privilège minimum, défense en profondeur).
 
 Sphinx
 : Un générateur de documentation {term}`Libre <Logiciel Libre>`.  
-[Source](https://fr.wikipedia.org/wiki/Sphinx_(g%C3%A9n%C3%A9rateur_de_documentation))  
+[Source](<https://fr.wikipedia.org/wiki/Sphinx_(g%C3%A9n%C3%A9rateur_de_documentation)>)  
 [Site officiel](https://www.sphinx-doc.org)
 
 SQLite
@@ -391,16 +392,16 @@ Thunderbolt
 : Un format de connexion informatique conçu par Intel, dont les travaux ont débuté en 2007, sous le nom de code Light Peak. Cette connexion devait utiliser à terme la fibre optique, bien que ses premières implémentations utilisent des fils de cuivre standards. Cette interface permet l’utilisation des {term}`protocoles <Protocole>` DisplayPort et PCI Express dans la même interface. Le connecteur Mini DisplayPort, qui était notamment déjà présent sur les ordinateurs d’Apple, a été choisi comme interface standard pour Thunderbolt. La version 3 du Thunderbolt bascule sur le connecteur USB de type C, et permet donc en plus l’utilisation du {term}`protocole` USB standard sur la même interface. Cette version entérine l’utilisation du cuivre, car l’utilisation du câble comme alimentation électrique est aussi un élément important de cette interface.  
 Les premiers ordinateurs qui l’utilisent sont, par ordre chronologique, les MacBook Pro, les iMac, les MacBook ainsi que les Mac mini du fabricant Apple. Ils utilisent les processeurs Intel Core i5 ou Core i7 fonctionnant sur les microarchitectures Sandy-Bridge, Ivy Bridge, Haswell et Skylake.  
 Les connecteurs Thunderbolt 1 et 2 sont entièrement compatibles avec la norme Mini DisplayPort afin de pouvoir connecter des moniteurs externes.  
-[Source](https://fr.wikipedia.org/wiki/Thunderbolt_(interface))  
+[Source](<https://fr.wikipedia.org/wiki/Thunderbolt_(interface)>)  
 [Thunderbolt Technology Community](https://www.thunderbolttechnology.net)
 
 tokio
-: Un environnement d’exécution (*runtime*) asynchrone pour le langage de programmation {term}`Rust`. Il fournit les blocs de constructions nécessaires à l’écriture d’applications réseau hautes performances et concurrentes. Offrant une grande flexibilité, il permet de cibler une large gamme de systèmes : des serveurs massifs multicœurs jusqu’aux petits appareils {term}`embarqués <Embarqué>` aux ressources limitées.
+: Un environnement d’exécution (_runtime_) asynchrone pour le langage de programmation {term}`Rust`. Il fournit les blocs de constructions nécessaires à l’écriture d’applications réseau hautes performances et concurrentes. Offrant une grande flexibilité, il permet de cibler une large gamme de systèmes : des serveurs massifs multicœurs jusqu’aux petits appareils {term}`embarqués <Embarqué>` aux ressources limitées.
 [Site officiel](https://tokio.rs)  
 [Documentation](https://docs.rs/tokio)
 
 Twisted
-: Un moteur réseau piloté par événements, écrit en {term}`Python`. Fondé sur le modèle de réacteur (*Reactor Pattern*), il permet de gérer des milliers de connexions simultanées et de construire des applications réseau complexes (serveurs TCP/UDP, clients, {term}`protocoles <Protocole>` personnalisés) sans bloquer l’exécution. Sous licence {term}`open source` MIT, il est l’un des outils les plus anciens et les plus robustes de l’écosystème {term}`Python`.  
+: Un moteur réseau piloté par événements, écrit en {term}`Python`. Fondé sur le modèle de réacteur (_Reactor Pattern_), il permet de gérer des milliers de connexions simultanées et de construire des applications réseau complexes (serveurs TCP/UDP, clients, {term}`protocoles <Protocole>` personnalisés) sans bloquer l’exécution. Sous licence {term}`open source` MIT, il est l’un des outils les plus anciens et les plus robustes de l’écosystème {term}`Python`.  
 [Source](https://fr.wikipedia.org/wiki/Twisted)  
 [Site officiel](https://twisted.org/)
 
@@ -416,7 +417,7 @@ Le Web est une des applications d’Internet, qui est distincte d’autres appli
 webapp2
 : Était un framework web léger en {term}`Python`, compatible avec webapp de {term}`Google App Engine`. Il pouvait également être utilisé en dehors de {term}`Google App Engine` indépendamment du SDK. Cependant, sa base de code {term}`Python` 2 n’a jamais été migrée vers {term}`Python` 3, ce qui a conduit à son obsolescence.  
 [Site officiel](https://webapp2.readthedocs.io)  
-[Code source](https://github.com/GoogleCloudPlatform/webapp2) *Archivé depuis le 30 novembre 2023*
+[Code source](https://github.com/GoogleCloudPlatform/webapp2) _Archivé depuis le 30 novembre 2023_
 
 WebSocket
 : Un standard du {term}`Web` désignant un {term}`protocole` réseau de la couche application et une interface de programmation du World Wide Web visant à créer des canaux de communication full-duplex par-dessus une connexion TCP pour les navigateurs web. Le {term}`protocole` a été normalisé par l’IETF dans la RFC 6455 en 2011 et l’interface de programmation par le W3C.  
@@ -459,7 +460,7 @@ Son principal auteur est Paul Davis, qui est également l’auteur du serveur au
 [Source](https://fr.wikipedia.org/wiki/Ardour)  
 [Site officiel](https://ardour.org)  
 [Code source](https://git.ardour.org)
-*(L’auteur de ces pages a [contribué](https://github.com/Ardour/ardour/commits?author=rdoursenaud) à la traduction française.)*
+_(L’auteur de ces pages a [contribué](https://github.com/Ardour/ardour/commits?author=rdoursenaud) à la traduction française.)_
 
 Asset
 : Éléments graphiques ou multimédias unitaires (icônes, textures, modèles 3D, boutons d’interface, illustrations, sons) conçus pour être intégrés et réutilisés dans un projet plus vaste (site web, application, jeu vidéo, film). La création d’assets optimisés et modulaires est une étape clé dans les pipelines de production utilisant {term}`Krita`, {term}`Inkscape`, {term}`Blender` ou encore {term}`Ardour`.
@@ -469,7 +470,7 @@ Authoring
 L’auteuring DVD est un processus séparé de la compression des vidéos en MPEG-2, mais quelques systèmes professionnels possèdent ces deux fonctionnalités. Soit une carte d’encodage MPEG-2 ou un logiciel d’encodage intégré. La solution matérielle donne à qualité égale des résultats plus rapides, ou à temps de calcul égal un encodage de meilleure qualité.  
 Il y a plusieurs applications pour programmer les DVD vidéo contrairement au standard DVD audio, où il y en a peu.  
 [Source](https://fr.wikipedia.org/wiki/Auteuring_DVD)
-*(L’auteur de ces pages a probablement réalisé un des premiers authoring envoyé au pressage en utilisant majoritairement des {term}`Logiciels Libres <Logiciel Libre>`. Et ce à deux reprises en 2005 (DVD-R) et 2010 (DLT). En détournant, par ailleurs, les techniques issues du « fansub » pour générer les sous-titres, {term}`Blender` pour le générique de fin dont le défilement a été précisémment calculé pour éviter le scintillement, et autres acrobaties réservées aux professionnels…)*
+_(L’auteur de ces pages a probablement réalisé un des premiers authoring envoyé au pressage en utilisant majoritairement des {term}`Logiciels Libres <Logiciel Libre>`. Et ce à deux reprises en 2005 (DVD-R) et 2010 (DLT). En détournant, par ailleurs, les techniques issues du « fansub » pour générer les sous-titres, {term}`Blender` pour le générique de fin dont le défilement a été précisémment calculé pour éviter le scintillement, et autres acrobaties réservées aux professionnels…)_
 
 Art-Net
 : {term}`Protocole` de transport du signal **DMX** sur des réseaux Ethernet (IP). Permet de déporter et de router des signaux d’éclairage sur de longues distances via l’infrastructure réseau standard.
@@ -490,19 +491,19 @@ Ce logiciel a succédé à la série des séquenceurs « Pro » commencée s
 Les premières versions de Cubase sont apparues sur Atari puis {term}`Mac <Apple macOS>` et {term}`Windows <Microsoft Windows>`.  
 [Source](https://fr.wikipedia.org/wiki/Cubase)  
 [Site officiel](https://www.steinberg.net/cubase/)  
-*(L’auteur de ces lignes a commencé avec Steinberg **Cubase 2.0** sur un **Atari 1040 STe** puis un **Falcon 030** qu’il possèdes encore !)*
+_(L’auteur de ces lignes a commencé avec Steinberg **Cubase 2.0** sur un **Atari 1040 STe** puis un **Falcon 030** qu’il possèdes encore !)_
 
 Frescobaldi
 : Un logiciel de création de partitions musicales pour {term}`LilyPond`. Frescobaldi est un {term}`Logiciel Libre`, disponible gratuitement sous licence GNU GPL. Il est conçu pour fonctionner sur tous les principaux systèmes d’exploitation. Il est nommé d’après Girolamo Frescobaldi (1583-1643), un compositeur italien de la fin de la Renaissance et du début du Baroque.  
-[Source](https://fr.wikipedia.org/wiki/Frescobaldi_(logiciel))  
+[Source](<https://fr.wikipedia.org/wiki/Frescobaldi_(logiciel)>)  
 [Site officiel](https://frescobaldi.org)  
 [Code source](https://github.com/frescobaldi/frescobaldi)  
-*(L’auteur de ces pages a [contribué](https://github.com/frescobaldi/frescobaldi/commits?author=rdoursenaud) la traduction française.)*
+_(L’auteur de ces pages a [contribué](https://github.com/frescobaldi/frescobaldi/commits?author=rdoursenaud) la traduction française.)_
 
 HiQnet
-: Un {term}`protocole` développé par Harman Pro pour la communication et le pilotage d’équipements audio professionnels. Conçu par le groupe *System Development & Integration* (SDIG) de Harman Pro en 2004, il a été annoncé en janvier 2005. Le {term}`protocole` et son port ont été enregistrés auprès de l’IANA en février 2004 par Bruce Vander Werf.  
+: Un {term}`protocole` développé par Harman Pro pour la communication et le pilotage d’équipements audio professionnels. Conçu par le groupe _System Development & Integration_ (SDIG) de Harman Pro en 2004, il a été annoncé en janvier 2005. Le {term}`protocole` et son port ont été enregistrés auprès de l’IANA en février 2004 par Bruce Vander Werf.  
 [Source](https://wiki.wireshark.org/HiQnet)  
-*(Rédigée par l’auteur de ces pages à l’occasion du développement du dissecteur.)*
+_(Rédigée par l’auteur de ces pages à l’occasion du développement du dissecteur.)_
 
 Inkscape
 : Un logiciel de dessin vectoriel. Diffusé sous licence GNU GPL version 3, c’est un {term}`Logiciel Libre`. Il est disponible sous {term}`macOS <Apple macOS>`, {term}`Linux` et {term}`Microsoft Windows`.  
@@ -524,7 +525,7 @@ LilyPond
 [Site officiel](https://lilypond.org)
 
 LoopMIDI
-: Cordon MIDI virtuel de bouclage (*loopback*) pour {term}`Windows <Microsoft Windows>` 7 jusqu’à {term}`Windows <Microsoft Windows>` 10, 32 et 64 bit, écrit par Tobias Erichsen et s’appuyant sur son pilote noyau personnalisé virtualMIDI.  
+: Cordon MIDI virtuel de bouclage (_loopback_) pour {term}`Windows <Microsoft Windows>` 7 jusqu’à {term}`Windows <Microsoft Windows>` 10, 32 et 64 bit, écrit par Tobias Erichsen et s’appuyant sur son pilote noyau personnalisé virtualMIDI.  
 Distribué gratuitement pour un usage personnel non-commercial. Pour un usage commercial ou redistribution, un accord écrit du développeur est requis.
 [Site officiel](https://www.tobias-erichsen.de/software/loopmidi.html)
 
@@ -590,15 +591,16 @@ Print
 
 Protocole
 : On nomme protocole les conventions qui facilitent une communication ou des interactions sans faire directement partie du sujet de la communication elle-même. Ce terme est utilisé dans plusieurs domaines :
-  - Arts :
-    - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
-    - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
-  - Informatique/ électronique :
-    - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
-    - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
-  - Sciences : protocole d’expérimentation ;  
-  
-  [Source](https://fr.wikipedia.org/wiki/Protocole)
+
+    - Arts :
+        - L’Art protocolaire (ou art des protocoles) est une pratique de l’art contemporain où l’œuvre est définie par un ensemble d’instructions ou de règles établies par l’artiste ;
+        - Le protocole peut également désigner, dans les arts de la performance ou la musique expérimentale, la partition d’un événement (event score).
+    - Informatique/ électronique :
+        - un protocole informatique est un ensemble de règles qui régissent les échanges de données ou le comportement collectif de processus ou d’ordinateurs en réseaux ou d’objets connectés ;
+        - un protocole de communication est un ensemble de contraintes permettant d’établir une communication entre deux entités : Internet Protocol, suite des protocoles Internet, protocole réseau par exemple ;
+    - Sciences : protocole d’expérimentation ;
+
+[Source](https://fr.wikipedia.org/wiki/Protocole)
 
 Souveraineté Numérique
 : Capacité d’une entité (individu, entreprise, territoire) à maîtriser ses outils numériques, ses données et ses infrastructures, en réduisant la dépendance envers des fournisseurs externes ou des juridictions étrangères. Privilégie les solutions locales, open-source et autonomes.

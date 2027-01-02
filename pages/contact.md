@@ -2,8 +2,9 @@
 date: 2026-09-28
 short_title: Contact
 site:
-  hide_authors: true
+    hide_authors: true
 ---
+
 # Me contacter
 
 Mes coordonnées complètes sont disponibles sur mon **[Curriculum Vitæ](/pages/cv.md)**.
@@ -11,7 +12,7 @@ Mes coordonnées complètes sont disponibles sur mon **[Curriculum Vitæ](/pages
 Pour gagner du temps, merci de choisir le canal le plus adapté à votre demande :
 
 - **Projets professionnels & Conférences** : email (voir [CV](/pages/cv)).
-- **Questions techniques & Code** : ouvrez une *discussion*, une *issue* ou une *pull request* sur [GitHub](https://github.com/rdoursenaud) ou [GitLab](https://gitlab.com/rdoursenaud).
+- **Questions techniques & Code** : ouvrez une _discussion_, une _issue_ ou une _pull request_ sur [GitHub](https://github.com/rdoursenaud) ou [GitLab](https://gitlab.com/rdoursenaud).
 - **Juridique** : email ou téléphone (voir [À propos](/pages/about))
 - **Urgences** : téléphone (voir [CV](/pages/cv)).
 
