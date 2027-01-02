@@ -23,66 +23,66 @@ MAC: `00:2a:64:1c:c0:b7`
 
 ## Tech specs
 
-According to CPU-Z for Android, version 1.60 and Device Info HW, version 5.25.0
+According to `CPU-Z` for Android, version `1.60` and `Device Info HW`, version `5.25.0`
 
 ### SoC
 
 **Qualcomm Snapdragon 636**
 
-Model: `Qualcomm Technologies, Inc.` `SDM636`
-Cores: 8
-big.LITTLE: HMP (2 clusters)
-Architecture: Kryo 260
-Topology:
-- 4× Qualcomm Kryo 280 LP @ 1,61 GHz
-- 4× Qualcomm Kryo 280 @ 1,80 GHz
-Revision: r10p4
-GPU: Adreno 509
+- Model: `Qualcomm Technologies, Inc.` `SDM636`
+- Cores: `8`
+- big.LITTLE: `HMP` (2 clusters)
+- Architecture: `Kryo 260`
+- Topology:
+    - 4× `Qualcomm Kryo 280 LP` @ `1,61 GHz`
+    - 4× `Qualcomm Kryo 280` @ `1,80 GHz`
+- Revision: `r10p4`
+- GPU: `Adreno 509`
 
 ### Device
 
-Model: MaxLumi
-Manufacturer: ONYX
-Board: sdm606
-Hardware: qcom
-Screen size: 13,33 inches
-Screen resolution: 1650x2200
-Screen density: 206 dpi
-RAM: 4 GB (3744 MB)
-Storage: 64 GB (49,54 GB useable)
+- Model: `MaxLumi`
+- Manufacturer: `ONYX`
+- Board: `sdm606`
+- Hardware: `qcom`
+- Screen size: `13,33 inches`
+- Screen resolution: `1650x2200`
+- Screen density: `206 dpi`
+- RAM: `4 GB` (`3744 MB`)
+- Storage: `64 GB` (`49,54 GB` useable)
 
-Touchscreen: pt_i2c_adapter
-Audio: aw881xx_smartpa
-Fingerprint: sf_keys
-Wi-Fi: wcn3990
-Sound: sdm660sndcardk
-RAM: 4 GB LPDDR4X
-Flash: UFS 2.1
-Other unknown:
-- unk09
-- unk1f
-- unk38
-- unk48
+- Touchscreen: `pt_i2c_adapter`
+- Audio: `aw881xx_smartpa`
+- Fingerprint: `sf_keys`
+- Wi-Fi: `wcn3990`
+- Sound: `sdm660sndcardk`
+- RAM: `4 GB LPDDR4X`
+- Flash: `UFS 2.1`
+- Other unknown:
+    - `unk09`
+    - `unk1f`
+    - `unk38`
+    - `unk48`
 
 ### System
 
-Android Version: 10
-API Level: 29
-Security Patch Level: 2023-02-01
-Bootloader: unknown
-Build ID: 2023-12-12_20-35_3.5_4687b1901
-Java VM: ART 2.1.0
-OpenGL ES: 3.2
-Kernel Architecture: aarch64
-Kernel Version: 4.4.194-perf-gc7a75cf-dirty (12698)
-Root Access: No
-Google Play Services: 26.41.31 (100400-1002748488)
+- Android Version: `10`
+- API Level: `29`
+- Security Patch Level: `2023-02-01`
+- Bootloader: `unknown`
+- Build ID: `2023-12-12_20-35_3.5_4687b1901`
+- Java VM: `ART 2.1.0`
+- OpenGL ES: `3.2`
+- Kernel Architecture: `aarch64`
+- Kernel Version: `4.4.194-perf-gc7a75cf-dirty (12698)`
+- Root Access: `No`
+- Google Play Services: `26.41.31 (100400-1002748488)`
 
 ### Battery
 
-Technology: Li-Ion
-Voltage: 4150 mV
-Capacity: 4300 mAh
+- Technology: `Li-Ion`
+- Voltage: `4 150 mV`
+- Capacity: `4 300 mAh`
 
 ## Resources
 
@@ -123,9 +123,9 @@ Generates an unencrypted `update.zip` file.
 
 `loader.elf`
 
-Identifying EDL (Firehose) loaders on XDA: https://xdaforums.com/t/identifying-edl-firehose-loaders.4525079/
-EDL Utility: https://www.temblast.com/edl.htm
-Qcomview: https://www.temblast.com/qcomview.htm
+- Identifying EDL (Firehose) loaders on XDA: https://xdaforums.com/t/identifying-edl-firehose-loaders.4525079/
+- EDL Utility: https://www.temblast.com/edl.htm
+- Qcomview: https://www.temblast.com/qcomview.htm
 
 ##### From Firehose
 
@@ -144,11 +144,11 @@ orange
 MaxLumi:/ $ getprop ro.boot.flash.locked
 0
 MaxLumi:/ $ getprop ro.boot.vbmeta.device_state
-(vide)
+(empty)
 MaxLumi:/ $ getprop ro.boot.veritymode
 enforcing
 MaxLumi:/ $ getprop ro.boot.slot_suffix
-(vide)
+(empty)
 ```
 
 ### Fastboot
@@ -186,7 +186,7 @@ fastboot boot magisk_patched-31100_NjZud.img
 
 ### Permissions
 
-Enable root for adb shell:
+Enable root for adb shell:  
 Magisk -> Super-utilisateur -> + -> Shell (com.android.shell) -> Tick
 
 ```sh
