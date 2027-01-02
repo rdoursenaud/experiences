@@ -2,35 +2,35 @@
 version: 1
 
 project:
-  title: "Expériences ◆ Experiments"
+  title: Expériences ◆ Experiments
   #subtitle:
   #short_title:
-  description: "Raphaël Doursenaud's Web Space"
+  description: Raphaël Doursenaud's Web Space
   #exports:
   #downloads:
   #label:
   tags:
-    - "Hardware"
-    - "Software"
-    - "Reverse Engineering"
-    - "Audio"
-    - "Electronics"
-    - "Linux"
+    - Hardware
+    - Software
+    - Reverse Engineering
+    - Audio
+    - Electronics
+    - Linux
   #thumbnail:
   #banner:
   parts:
-#    banner: parts/banner.md
+    #banner: parts/banner.md
     primary_sidebar_footer: parts/primary-sidebar-footer.md
     footer: parts/footer.md
   #bibliography:
   date: 2026-09-16
   #keywords:
   authors:
-    - name: "Raphaël Doursenaud"
+    - name: Raphaël Doursenaud
       id: rdoursenaud
       #orcid:
       #corresponding:
-      email: "raphael+blog@doursenaud.fr"
+      email: raphael+blog@doursenaud.fr
       #roles:
       affiliations:
         - id: ematech
@@ -56,13 +56,14 @@ project:
           email: contact@gpcsolutions.fr
           url: https://gpcsolutions.fr
           github: GPCsolutions
+          address: 16 avenue Léon Blum
           postal_code: "64000"
           city: Pau
           country: France
         - id: refuge
           name: refuge.coop
           url: https://refuge.coop
-          github: rufuge-coop
+          github: refuge-coop
           postal_code: "64000"
           city: Pau
           country: France
@@ -84,7 +85,7 @@ project:
       youtube: https://www.youtube.com/@rdoursenaud
       #discourse:
       #slack:
-      github: "rdoursenaud"
+      github: rdoursenaud
 # TODO: report missing
 #      gitlab: https://gitlab.com/rdoursenaud
   #reviewers:
@@ -261,7 +262,7 @@ project:
     REST: REpresentational State Transfer
     RFC: Request For Comments
     RGB: Red Green Blue
-    RGPD: Règlememt Général sur la Protection des Données
+    RGPD: Règlement Général sur la Protection des Données
     RISC: Reduced Instruction Set Computer
     RTP: Real-time Transport Protocol
     RVB: Rouge Vert Bleu
@@ -316,24 +317,27 @@ project:
   #kernelspec:
   #execute:
   static_files:
+    # Folders
+    #   RFC 8615
+    #   See: https://tools.ietf.org/html/rfc8615
+    - .well-known
+    - files
+    - images
+    #   ODRL JSON-LD TDMRep Policy
+    #   See: https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/
+    - policies
+    # Files
     ### Theme bug workaround. Fixing these files deployment in CI!
+    #   See: .github/workflows/deploy.yml
     #- .htaccess
     #- .infomaniak-maintenance.html
     #- .user.ini
-    # RFC 8615
-    # See: https://tools.ietf.org/html/rfc8615
-    - .well-known
     ###
     # Bing IndexNow API Key
     - cae9ecd4b99e47a483db5fce7e5cd04a.txt
-    - files
     # TODO:
     #- humans.txt
-    - images
     - keybase.txt
-    # ODRL JSON-LD TDMRep Policy
-    # See: https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240510/
-    - policies
   exclude:
    - blog/_draft/YYYY-MM-DD-template.md
    - blog/_private/**/*
@@ -385,7 +389,7 @@ site:
     #logo_dark:
     #logo_text:
     #logo_url:
-    logo_alt: "Raphaël Doursenaud's Web Space"
+    logo_alt: Raphaël Doursenaud's Web Space
     #analytics_google:
     #analytics_plausible:
     #numbered_references:
